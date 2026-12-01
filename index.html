@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D5E48">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CA Revision">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>CA Foundations Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow study column on ruled "ledger" paper; tables and figures set in mono like a working paper */
+:root{
+  --bg:#EEF2EF; --paper:#FFFFFF; --ink:#14221C; --muted:#5A6B62; --rule:#D3DDD6; --rule2:#E6ECE8;
+  --accent:#1D5E48; --accent-ink:#FFFFFF; --accent-soft:#E2EEE8;
+  --good:#1C7443; --good-soft:#E3F2E8; --bad:#B0372B; --bad-soft:#FBE9E6; --warn:#9A6200; --warn-soft:#FBF1DE;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1412; --paper:#151D1A; --ink:#E2EBE6; --muted:#93A49B; --rule:#2A3631; --rule2:#1F2925;
+  --accent:#62C29C; --accent-ink:#0B1310; --accent-soft:#1A2B25;
+  --good:#52C784; --good-soft:#15291E; --bad:#F07C6E; --bad-soft:#2E1A17; --warn:#E6AA42; --warn-soft:#2C2414; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --paper:#151D1A; --ink:#E2EBE6; --muted:#93A49B; --rule:#2A3631; --rule2:#1F2925;
+  --accent:#62C29C; --accent-ink:#0B1310; --accent-soft:#1A2B25;
+  --good:#52C784; --good-soft:#15291E; --bad:#F07C6E; --bad-soft:#2E1A17; --warn:#E6AA42; --warn-soft:#2C2414; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.55rem,4.5vw,2.1rem);font-weight:800;line-height:1.15}
+h3{font-size:1.1rem}
+.muted{color:var(--muted)}
+.wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.wrap.narrow{max-width:720px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;font-family:var(--f-display);font-weight:800;font-size:1.05rem;cursor:pointer}
+.mark{display:inline-flex;gap:3px;height:20px;align-items:stretch}
+.mark i{width:9px;border:2px solid var(--accent);border-radius:2px}
+.mark i+i{background:var(--accent)}
+.top nav{display:flex;align-items:center;gap:14px}
+.tlink{background:none;border:0;cursor:pointer;color:var(--accent);font-weight:600;padding:6px 2px}
+.streak{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.streak b{color:var(--ink);font-family:var(--f-mono)}
+.kick{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.today{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.stats4>div{padding:12px 14px;display:flex;flex-direction:column;border-left:1px solid var(--rule2)}
+.stats4>div:first-child{border-left:0}
+.stats4 b{font-family:var(--f-mono);font-size:1.45rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats4 span{font-size:.78rem;color:var(--muted)}
+@media (max-width:520px){.stats4{grid-template-columns:repeat(2,minmax(0,1fr))}.stats4>div:nth-child(3){border-left:0}.stats4>div:nth-child(n+3){border-top:1px solid var(--rule2)}}
+.quick,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--accent);color:var(--accent-ink);border:1.5px solid var(--accent);border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.big{padding:12px 22px;font-size:1.02rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn em,.chip em{font-style:normal;font-size:.78em;opacity:.75;margin-left:4px;font-family:var(--f-mono)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mini{background:none;border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:.85rem;color:var(--muted);cursor:pointer;min-height:34px}
+.mini:hover{border-color:var(--accent);color:var(--accent)}
+.sh{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:var(--f-body);font-weight:600;margin-bottom:10px}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.sets{grid-template-columns:1fr}}
+.set{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;cursor:pointer;min-width:0}
+.set:hover{border-color:var(--accent)}
+.sn{font-family:var(--f-display);font-weight:700;font-size:1.08rem}
+.sb{font-size:.86rem;color:var(--muted);flex:1}
+.sc{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);margin-top:6px}
+.bankbar{display:flex;flex-direction:column;gap:8px}
+.bl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.9rem}
+.bar,.prog{height:6px;background:var(--rule2);border-radius:3px;overflow:hidden}
+.bar i,.prog i{display:block;height:100%;background:var(--accent)}
+.foot{font-size:.78rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+.warnline{background:var(--warn-soft);color:var(--ink);border:1px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.back{align-self:flex-start;background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+.step{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:14px}
+.sl{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:.9rem;min-height:38px;text-align:left}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip:disabled{opacity:.42;cursor:not-allowed}
+.chip.static{cursor:default;font-family:var(--f-mono);font-size:.82rem}
+.tog{display:flex;align-items:center;gap:8px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--accent)}
+.note{font-size:.84rem;color:var(--muted);margin:0}
+.go{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:16px}
+.qhead{display:flex;align-items:center;gap:12px}
+.qlabel{flex:1;min-width:0;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qn,.clock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.95rem}
+.clock{background:var(--accent-soft);color:var(--accent);padding:4px 10px;border-radius:6px}
+.clock.low{background:var(--bad-soft);color:var(--bad)}
+.prog{margin-top:-8px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{width:32px;height:32px;border-radius:6px;border:1px solid var(--rule);background:var(--paper);font-family:var(--f-mono);font-size:.78rem;cursor:pointer}
+.pill.done{background:var(--accent-soft);border-color:var(--accent)}
+.pill.cur{outline:2px solid var(--accent)}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.76rem;color:var(--muted)}
+.tag{border:1px solid var(--rule);border-radius:4px;padding:1px 7px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:.68rem}
+.tag.warn{border-color:var(--warn);color:var(--warn)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--accent)}
+.dots i.f{background:var(--accent)}
+.src{font-style:italic}
+.seen{margin-left:auto;font-family:var(--f-mono)}
+.qtitle{font-family:var(--f-display);font-weight:700;font-size:.9rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.qtext{font-size:1.08rem;line-height:1.6}
+.qtext blockquote{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+.qtext code,.xp code{font-family:var(--f-mono);font-size:.9em;background:var(--accent-soft);padding:1px 5px;border-radius:4px;word-break:break-word}
+.ql{margin:8px 0;padding-left:22px}
+.ql li{margin:3px 0}
+.term{font-family:var(--f-display);font-size:1.6rem;font-weight:800}
+.tw{overflow-x:auto;max-width:100%;margin:10px 0}
+table.qt,table.st{border-collapse:collapse;font-size:.92rem;min-width:min(100%,320px)}
+.qt th,.qt td,.st th,.st td{border-bottom:1px solid var(--rule);padding:6px 12px 6px 0;text-align:left;vertical-align:top}
+.qt th,.st th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.xl{font-family:var(--f-mono);font-size:.84rem;border:1px solid var(--rule)}
+table.xl th,table.xl td{border:1px solid var(--rule);padding:4px 10px}
+table.xl th{text-align:center;background:var(--rule2)}
+table.xl td.rn{background:var(--rule2);color:var(--muted);text-align:center}
+table.xl td.hd{font-weight:500;color:var(--muted)}
+.hint{border:1px dashed var(--accent);border-radius:8px;padding:10px 12px;font-size:.93rem}
+.hint span{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:700;margin-bottom:2px}
+.hintbtn{align-self:flex-start}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:48px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.ol{font-family:var(--f-mono);font-weight:500;color:var(--muted);flex:none;width:1.1em}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .ol{color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .ol{color:var(--bad)}
+.opt.dim{opacity:.6}
+.opt:disabled{cursor:default}
+.steps{display:flex;flex-direction:column;gap:8px;border:1px solid var(--rule2);border-radius:8px;padding:12px}
+.stepin,.final,.ef{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.stepin{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+.stepin span{flex:1 1 160px}
+.stepin input{flex:0 1 160px;min-width:0}
+.stepin em{font-style:normal;font-family:var(--f-mono);font-size:.85rem}
+.stepin em.ok{color:var(--good)} .stepin em.bad{color:var(--bad)} .stepin em.show{color:var(--muted)}
+.final span{font-weight:600;color:var(--ink)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;width:100%}
+input{font-family:var(--f-mono)}
+input:disabled,textarea:disabled{opacity:.8}
+textarea{resize:vertical}
+.back-face{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.back-face p{margin:0}
+.ans{font-weight:600}
+.plain{font-size:.93rem}
+.plain span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:700;margin-right:6px}
+.grades .btn{flex:1 1 0;min-width:72px;padding-inline:8px}
+.fb{border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.fb.good{background:var(--good-soft);border:1px solid var(--good)}
+.fb.bad{background:var(--bad-soft);border:1px solid var(--bad)}
+.fbh{font-weight:700}
+.fb.good .fbh{color:var(--good)} .fb.bad .fbh{color:var(--bad)}
+.fbh b{color:var(--ink)}
+.trap{margin:0;font-size:.92rem}
+.trap span{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--bad);margin-right:6px}
+.xp{font-size:.95rem}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.confirm{background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edit{background-image:none}
+.verdict{font-weight:700;margin:0}
+.verdict.good{color:var(--good)} .verdict.warn{color:var(--warn)} .verdict.bad{color:var(--bad)}
+.rev{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.rev li{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rev li.no{border-color:var(--bad)}
+.rq{display:flex;gap:10px}
+.rk{font-weight:700;flex:none}
+.rev li.ok .rk{color:var(--good)} .rev li.no .rk{color:var(--bad)}
+.rqt{font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.ra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:.9rem}
+.ra span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+@media (max-width:480px){.ra{grid-template-columns:1fr}}
+details summary{cursor:pointer;color:var(--accent);font-size:.88rem;font-weight:600}
+details .xp{margin-top:6px}
+.st td{font-size:.88rem}
+.st tr.off td{color:var(--muted);opacity:.6}
+.st em{font-style:normal;color:var(--muted);font-size:.8em}
+.acc{display:inline-block;width:56px;height:6px;background:var(--rule2);border-radius:3px;overflow:hidden;vertical-align:middle}
+.acc i{display:block;height:100%}
+.acc i.g{background:var(--good)} .acc i.w{background:var(--warn)} .acc i.b{background:var(--bad)}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:flex;gap:12px;border-bottom:1px solid var(--rule);padding:8px 0;font-size:.9rem}
+.hist li span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist b{font-family:var(--f-mono);font-weight:500}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.mbox{background:var(--paper);border-radius:var(--r);padding:18px;max-width:560px;width:100%;display:flex;flex-direction:column;gap:12px}
+.mbox textarea{font-family:var(--f-mono);font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.9rem;z-index:30;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:no-preference){.opt,.btn,.chip,.set{transition:border-color .15s,background-color .15s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ===== CONTENT: CAF301 Financial Accounting, Topics 1-3 =====
+// src codes: N1D1..N1D5 = Week 1 notes day; CF = Conceptual Framework; HB = Hoggett 10th ed ch 1-3; BX = beyond the notes (standard theory)
+var BANK = [];
+function C(id, t, d, src, q, o, x, h) { BANK.push({ id: id, set: "concept", subj: "FA", t: t, d: d, src: src, q: q, o: o, x: x, h: h ? [h] : [] }); }
+function K(id, t, d, src, q, a, extra) { var it = { id: id, set: "course", subj: "FA", t: t, d: d, src: src, q: q, a: a }; if (extra) for (var k in extra) it[k] = extra[k]; BANK.push(it); }
+function G(id, t, term, def, plain, alias) { BANK.push({ id: id, set: "glossary", subj: "FA", t: t, d: 1, src: id.indexOf("gx") === 0 ? "BX" : "N1", term: term, def: def, plain: plain, alias: alias || [] }); }
+
+// ---------- TOPIC 1: Introduction to accounting ----------
+C("c1-01", 1, 1, "CF", "Under the Conceptual Framework, who are the primary users of general purpose financial reports?",
+  ["Existing and potential investors, lenders and other creditors", "Management, the board and the internal audit committee", "The ATO, ASIC and the other regulators that set the rules", "Customers, employees and the general public in the region"],
+  "The primary users are existing and potential investors, lenders and other creditors, because they can't demand the information directly and must rely on general purpose reports. Management can get whatever it needs internally. Regulators, customers and the public may find the reports useful but aren't the users the reports are aimed at.",
+  "Ask who has money at stake but can't walk in and demand the numbers.");
+C("c1-02", 1, 1, "CF", "The two fundamental qualitative characteristics of useful financial information are:",
+  ["Relevance and faithful representation", "Comparability, verifiability and timeliness", "Reliability and understandability", "Materiality and understandability"],
+  "Relevance and faithful representation are the fundamental characteristics. Comparability, verifiability, timeliness and understandability are enhancing characteristics. 'Reliability' was the old (pre-2010) term that faithful representation replaced. Materiality is an aspect of relevance, not a separate characteristic.",
+  "Two are fundamental; four others only enhance them.");
+C("c1-03", 1, 2, "CF", "Materiality is best described as:",
+  ["An entity-specific aspect of relevance, based on size or nature", "A fixed threshold of 5% of profit set by the accounting standards", "An enhancing characteristic that is applied after the fundamental ones", "A constraint letting small entities skip standards they find costly"],
+  "Materiality is an entity-specific aspect of relevance: information is material if omitting or misstating it could reasonably be expected to influence users' decisions. It depends on size or nature. 5% of profit is an audit rule of thumb, not a standard. The cost constraint is a separate idea.",
+  "It sits inside one of the two fundamental characteristics.");
+C("c1-04", 1, 1, "CF", "To be a faithful representation, information should, to the maximum extent possible, be:",
+  ["Complete, neutral and free from error", "Timely, verifiable and understandable", "Prudent, conservative and audited", "Accurate to the cent, precise and certain"],
+  "Complete, neutral and free from error. 'Free from error' doesn't mean perfectly accurate; estimates are fine if described properly. Timely, verifiable and understandable are enhancing characteristics. Conservatism (deliberate understatement) conflicts with neutrality.");
+C("c1-05", 1, 1, "CF", "The going concern assumption means financial statements are prepared on the basis that the entity:",
+  ["Will keep operating for the foreseeable future, with no need to liquidate", "Will make a profit in each of the next twelve months after balance date", "Has enough cash at balance date to pay all liabilities currently due", "Will keep its current owners and directors for the next reporting period"],
+  "Going concern assumes the entity will continue operating for the foreseeable future and has neither the intention nor the need to liquidate or materially curtail trading. A loss-making entity can still be a going concern. If it isn't, a different basis (such as liquidation values) may be needed. This is central to insolvency work.");
+C("c1-06", 1, 1, "CF", "Which statement about the accrual basis of accounting is correct?",
+  ["Transactions are recorded in the period they occur, even if cash moves later", "Revenue is recorded when cash is received and expenses when cash is paid", "Revenue is recorded when a contract is signed, even before any work is done", "Expenses are recorded when paid, but revenue is recorded when invoiced"],
+  "Under the accrual basis, effects are recorded in the periods in which they occur, even if the cash is received or paid in a different period. Recording on cash movement is the cash basis. Signing a contract with no performance is an executory contract and generally isn't recognised.");
+C("c1-07", 1, 2, "BX", "The entity concept (separate entity assumption) requires that:",
+  ["The business's transactions are recorded apart from the owners' own affairs", "Every business must register as a company with ASIC before keeping records", "A sole trader's business debts are legally separate from personal debts", "Each division of a company prepares its own full set of financial statements"],
+  "The entity concept is an accounting idea: record the business's transactions separately from the owners' personal transactions. It applies to sole traders too. But legally, a sole trader's business debts are the owner's personal debts (unlimited liability). That's the trap: accounting separation is not legal separation.",
+  "Accounting separation and legal separation are different things.");
+C("c1-08", 1, 1, "HB", "Which business structure gives its owners limited liability?",
+  ["A company limited by shares", "A sole trader business", "A general partnership", "A partnership with a written agreement"],
+  "Shareholders of a company limited by shares can lose no more than any amount unpaid on their shares. Sole traders and general partners have unlimited personal liability. A written partnership agreement sets out the partners' rights between themselves but doesn't limit their liability to creditors.");
+C("c1-09", 1, 2, "BX", "How is a sole trader's business profit taxed in Australia?",
+  ["It is included in the owner's personal taxable income", "The business pays company tax at a flat rate of 25%", "The business lodges its own return and pays its own tax", "It is taxed only when the owner takes it out as drawings"],
+  "A sole trader isn't a separate legal or tax entity, so business profit is part of the owner's personal taxable income, whether or not it is drawn out. Companies pay company tax. Drawings have no tax effect.");
+C("c1-10", 1, 1, "HB", "Financial accounting differs from management accounting mainly because financial accounting:",
+  ["Produces general purpose reports for external users, following standards", "Produces detailed budgets and forecasts for managers, without set rules", "Records only cash transactions, while management accounting uses accruals", "Is prepared monthly, while management reports are prepared once a year"],
+  "Financial accounting produces general purpose financial reports for external users and must follow accounting standards. Budgets and internal forecasts are management accounting, which has no mandatory rules. Both can use accruals, and timing is not the distinction.");
+C("c1-11", 1, 1, "BX", "In Australia, who issues the accounting standards that for-profit companies must follow?",
+  ["The Australian Accounting Standards Board (AASB)", "The Australian Securities and Investments Commission", "The International Accounting Standards Board (IASB)", "Chartered Accountants Australia and New Zealand"],
+  "The AASB issues Australian Accounting Standards, which have the force of law for Corporations Act reporting entities. ASIC enforces compliance. The IASB issues IFRS, which the AASB adopts as Australian standards. CA ANZ is a professional body and issues no standards.");
+C("c1-12", 1, 1, "CF", "Which of these is an enhancing qualitative characteristic?",
+  ["Comparability", "Relevance", "Faithful representation", "Neutrality"],
+  "Comparability is one of the four enhancing characteristics (with verifiability, timeliness and understandability). Relevance and faithful representation are fundamental. Neutrality is a component of faithful representation.");
+C("c1-13", 1, 2, "CF", "Under the Conceptual Framework, prudence means:",
+  ["Taking care when making judgements under uncertainty, to support neutrality", "Deliberately understating assets and income to build a buffer for bad years", "Recognising every possible loss, but gains only once the cash is received", "Choosing whichever accounting method reports the lowest profit each year"],
+  "The 2018 framework reintroduced prudence as the exercise of caution when making judgements under conditions of uncertainty. It supports neutrality. It does not allow deliberate understatement or asymmetric treatment of gains and losses. That would be bias, which breaks faithful representation.");
+C("c1-14", 1, 2, "BX", "The fundamental principles in the APES 110 Code of Ethics are integrity, objectivity, professional competence and due care, confidentiality, and:",
+  ["Professional behaviour", "Independence", "Professional scepticism", "Public accountability"],
+  "The five fundamental principles end with professional behaviour (complying with laws and avoiding conduct that discredits the profession). Independence is a separate requirement for audit and assurance work. Professional scepticism is an auditing concept.");
+C("c1-15", 1, 2, "CF", "Information about an entity's economic resources and claims mainly helps users to assess:",
+  ["Its liquidity, solvency and need for more financing", "The market value of the entity's shares at balance date", "Whether management has complied with every relevant law", "The personal wealth of the owners behind the entity"],
+  "The framework says information about resources and claims helps users identify financial strengths and weaknesses, and assess liquidity, solvency and financing needs. Financial statements aren't designed to show the value of the entity. Legal compliance and owners' wealth are outside their purpose.");
+C("c1-16", 1, 1, "CF", "Which measurement basis records an asset at the price paid to acquire it, plus transaction costs?",
+  ["Historical cost", "Fair value", "Value in use", "Current cost"],
+  "Historical cost is the consideration paid plus transaction costs. Fair value is an exit price between market participants at measurement date. Value in use is the present value of cash flows from using the asset. Current cost is what it would cost to acquire an equivalent asset today.");
+C("c1-17", 1, 1, "BX", "The reporting period (accounting period) assumption allows an entity to:",
+  ["Split its continuing life into equal periods so it can report regularly", "Choose a different length of year each time to smooth out its profits", "Delay recording transactions until the books are closed at year end", "Report only when it is wound up and its final profit is known for sure"],
+  "The period assumption divides an entity's continuing life into equal periods (usually a 12-month financial year) so performance can be reported regularly. This is why balance day adjustments exist: transactions must be allocated to the right period.");
+
+// ---------- TOPIC 2: The accounting equation ----------
+C("c2-01", 2, 1, "N1D1", "A company buys supplies for cash. What is the effect on the accounting equation?",
+  ["Total assets unchanged, as one asset replaces another", "Assets and liabilities both rise by the cost of supplies", "Assets and equity both fall by the cost of the supplies", "Assets rise and equity rises by the cost of supplies"],
+  "Supplies (asset) go up and cash (asset) goes down by the same amount, so total assets don't change. The supplies only become an expense when they are used, which is a balance day adjustment (Topic 5).");
+C("c2-02", 2, 2, "N1D1", "Which of these is NOT income under the Conceptual Framework?",
+  ["Shareholders contribute $20,000 for new shares", "A client is invoiced $20,000 for completed work", "Interest of $2,000 is earned on a term deposit", "A supplier forgives a $500 debt the company owed"],
+  "Contributions from equity holders are specifically excluded from income: they go to share capital. Invoicing for completed work and earning interest are income. A forgiven debt reduces a liability and increases equity without an owner contribution, so it is also income (a gain).");
+C("c2-03", 2, 1, "N1D1", "Dividends declared and paid by a company:",
+  ["Reduce equity but are not an expense, so profit is unchanged", "Are an expense, so they reduce profit for the period they're paid", "Reduce liabilities, because the company owes its owners less", "Have no effect on equity because the cash goes back to owners"],
+  "Dividends are distributions to owners. They reduce retained earnings (equity) directly and never pass through profit. In the Coastline example, July profit was $7,000 even though a $1,000 dividend was paid.");
+C("c2-04", 2, 1, "N1D1", "A company repays $5,000 of a bank loan in cash. The effect is:",
+  ["Assets −5,000; liabilities −5,000; equity unchanged", "Assets −5,000; liabilities unchanged; equity −5,000", "Assets unchanged; liabilities −5,000; equity +5,000", "No effect on A, L or E (both items are with the bank)"],
+  "Cash falls and the loan falls by the same amount. Equity is untouched because repaying principal is neither income nor an expense. (Interest on the loan would be an expense.)");
+C("c2-05", 2, 2, "BX", "Which item is a liability?",
+  ["Unearned revenue from a client deposit for future work", "Accrued revenue for work done but not yet invoiced", "Prepaid rent paid in advance for the next six months", "Accumulated depreciation on the company's office fit-out"],
+  "Unearned revenue is an obligation to do the work (or refund the deposit), so it's a liability. Accrued revenue and prepaid rent are assets. Accumulated depreciation has a credit balance but it's a contra-asset, not a liability: a classic trap.");
+C("c2-06", 2, 2, "N1D1", "Staff training costing $40,000 has made the workforce highly skilled. Why is that skill not recognised as an asset?",
+  ["The entity does not control the staff's skills", "The $40,000 cost cannot be measured reliably", "Training never produces any economic benefits", "Only physical items can be recognised as assets"],
+  "An asset must be controlled by the entity. Staff can leave and take their skills with them, so the entity doesn't control them. The cost is easily measured, training does produce benefits, and intangible assets (like software) can be recognised.");
+C("c2-07", 2, 2, "N1D1", "Total liabilities rise and total assets are unchanged. Which must be true?",
+  ["Equity has fallen by the same amount", "Equity has risen by the same amount", "An error has occurred in the records", "Revenue was earned during the period"],
+  "A = L + E always holds. If A is unchanged and L rises, E must fall by the same amount. Example: recording an electricity bill received but not yet paid (Dr Expense, Cr Accounts payable).");
+C("c2-08", 2, 2, "N1D1", "Which transaction increases assets AND increases equity?",
+  ["Invoicing a client for services completed", "Receiving cash from a client who owed money", "Borrowing cash from a bank on a 3-year loan", "Buying equipment using cash from the bank"],
+  "Invoicing a client: Dr Accounts receivable, Cr Service revenue. Assets rise and revenue increases equity. Collecting a receivable swaps one asset for another. Borrowing raises assets and liabilities. Buying equipment for cash swaps assets.");
+C("c2-09", 2, 1, "N1D1", "Which financial statement shows an entity's financial position at a point in time?",
+  ["The balance sheet (statement of financial position)", "The income statement (statement of profit or loss)", "The statement of changes in equity for the period", "The statement of cash flows for the reporting period"],
+  "The balance sheet is a snapshot at one date. The other three cover a period of time.");
+C("c2-10", 2, 3, "BX", "Profit for the year was $30,000, but cash fell by $8,000. Which explanation fits?",
+  ["Most sales were on credit and customers had not yet paid", "Wages for the year were paid in cash as they fell due", "The company recorded large depreciation on its equipment", "The company received a large deposit for work next year"],
+  "Credit sales raise profit but not cash until customers pay. Wages paid as due affect profit and cash equally. Depreciation reduces profit without reducing cash, so it would make cash look better than profit, not worse. A deposit received raises cash without raising profit.");
+C("c2-11", 2, 2, "N1D1", "A sole trader takes $2,000 cash from the business for personal use. Which is correct?",
+  ["Drawings increase; assets and equity both fall by $2,000", "Wages expense increases; assets and profit fall by $2,000", "A loan to the owner is recorded; total assets are unchanged", "Capital is debited; assets fall but equity is unchanged"],
+  "Dr Drawings 2,000 / Cr Cash 2,000. Drawings reduce equity directly (the sole-trader equivalent of dividends). It's not wages: an owner can't employ themselves. Debiting capital also reduces equity, so 'equity unchanged' can't be right.");
+C("c2-12", 2, 1, "BX", "Which is classified as a current asset?",
+  ["Accounts receivable expected to be collected within 30 days", "A delivery van the business expects to use for five years", "A bank loan repayable in full within the next twelve months", "Land held as the site for a future head office building"],
+  "Current assets are expected to be realised within 12 months (or the operating cycle). The van and land are non-current assets. The loan due within 12 months is a current liability, not an asset.");
+C("c2-13", 2, 2, "CF", "An item meets the definition of an element. Under the current framework it is recognised only if recognition provides:",
+  ["Relevant information and a faithful representation", "Information that is probable and reliably measurable", "A positive effect on profit or on the entity's equity", "Evidence that an external auditor has verified first"],
+  "Recognition requires relevant information and a faithful representation. The old framework used 'probable' and 'reliably measurable' as stand-alone tests. Under the 2018 framework, uncertainty feeds into the two judgements instead.");
+C("c2-14", 2, 2, "N1D1", "A contract is signed to deliver cleaning next year. No work has been done and no cash received. It is:",
+  ["Generally not recognised, because neither party has performed", "Recognised as revenue now, because a legal contract exists", "Recognised as a receivable now, because the price is agreed", "Recognised as unearned revenue, as the work is in the future"],
+  "An executory contract (neither side has performed) is generally not recognised. Unearned revenue only arises once cash is received in advance. A receivable only arises once the right to payment exists, usually after performance.");
+C("c2-15", 2, 1, "CF", "Equity is defined as:",
+  ["The residual interest in assets after deducting all liabilities", "The cash the owners originally invested in the business entity", "The market value of the entity's shares at the balance date", "The total of all profits the entity has earned since it began"],
+  "Equity is the residual: assets minus liabilities. It includes contributed capital and retained profits, but it isn't equal to either alone, and it isn't market value.");
+
+// ---------- TOPIC 3: Debits and credits for a service business ----------
+C("c3-01", 3, 1, "N1D1", "Which group of accounts normally has debit balances?",
+  ["Dividends, prepaid rent and wages expense", "Dividends, unearned revenue and rent expense", "Accumulated depreciation, cash and drawings", "Prepaid rent, share capital and fees expense"],
+  "DEAD CLIC: Dividends/drawings, Expenses and Assets increase with debits. Unearned revenue (liability), accumulated depreciation (contra-asset) and share capital (equity) have credit balances.",
+  "DEAD on the debit side, CLIC on the credit side.");
+C("c3-02", 3, 1, "N1D1", "A credit entry to an account will:",
+  ["Increase a liability, income or equity account", "Increase an asset, expense or dividends account", "Always mean cash has been received by the entity", "Decrease a liability, income or equity account"],
+  "Credits increase liabilities, income and capital/equity (CLIC). Credits decrease assets, expenses and dividends. A credit has nothing to do with cash being received; a cash receipt is a debit to Cash.");
+C("c3-03", 3, 1, "N1D2", "In what order does the recording cycle run?",
+  ["Source document, journal, ledger, trial balance", "Journal, source document, ledger, trial balance", "Source document, ledger, journal, trial balance", "Source document, journal, trial balance, ledger"],
+  "Source document → journal (book of original entry) → post to the general ledger → extract the trial balance from the ledger balances.");
+C("c3-04", 3, 2, "N1D3", "Which error will cause the trial balance totals to disagree?",
+  ["A $500 debit posted to the ledger with no matching credit", "A $500 purchase of supplies that was never recorded at all", "A $500 repair debited to the motor vehicle asset account", "A $500 payment recorded with the debit and credit swapped"],
+  "Only the one-sided posting upsets the totals. Omission, an error of principle (repairs to Motor vehicle) and a complete reversal all keep debits equal to credits, so the TB still balances.");
+C("c3-05", 3, 1, "N1D3", "Repairs of $600 were debited to Motor vehicle. This is an error of:",
+  ["Principle", "Commission", "Original entry", "Complete reversal"],
+  "An error of principle puts an amount in the wrong class of account (an expense recorded as an asset). Commission is the right class but the wrong account, such as the wrong customer. Correction: Dr Repairs expense 600 / Cr Motor vehicle 600.");
+C("c3-06", 3, 2, "N1D3", "A $450 receipt from J. Smith was posted to B. Smith's account in the debtors ledger. What general ledger correction is needed?",
+  ["None; fix it in the debtors ledger only", "Dr Accounts receivable 450 / Cr Cash 450", "Dr Suspense 450 / Cr Accounts receivable 450", "Dr Cash 900 / Cr Accounts receivable 900"],
+  "The control account in the general ledger was credited correctly. Only the subsidiary ledger is wrong, so move the amount within the debtors ledger: Dr B. Smith 450 / Cr J. Smith 450. This is an error of commission.");
+C("c3-07", 3, 1, "N1D3", "The trial balance difference caused by a transposition error (e.g. 2,500 posted as 2,050) is always divisible by:",
+  ["9", "2", "10", "11"],
+  "Swapping two digits always creates a difference divisible by 9. 2,500 − 2,050 = 450 = 9 × 50. A balance on the wrong side gives a difference of double the amount, which is why '2' is the neighbouring trap.");
+C("c3-08", 3, 1, "N1D3", "The trial balance balances. What does this prove?",
+  ["Total debits equal total credits, but errors may remain", "Every transaction has been recorded in the right account", "The financial statements are free from material error", "No transactions have been omitted from the journals"],
+  "A balanced TB only proves debits equal credits. Errors of omission, commission, principle, original entry, complete reversal and compensating errors all leave it balanced.");
+C("c3-09", 3, 2, "N1D3", "A supplier payment of $800 was recorded as Dr Cash 800 / Cr Accounts payable 800. The correcting entry is:",
+  ["Dr Accounts payable 1,600 / Cr Cash 1,600", "Dr Accounts payable 800 / Cr Cash 800", "Dr Cash 800 / Cr Accounts payable 800", "Dr Suspense 1,600 / Cr Cash 1,600"],
+  "A complete reversal needs double the amount: 800 to cancel the wrong entry and 800 to record the right one. Correcting by 800 only brings both accounts back to where they started, with the payment still unrecorded. The TB balanced, so no suspense is involved.",
+  "Work out the balance after the error, then where it should be.");
+C("c3-10", 3, 1, "N1D2", "What is the purpose of the narration in a general journal entry?",
+  ["To explain the transaction and point to its source document", "To show the running balance of each account after posting", "To record the ledger account number for each debit and credit", "To confirm that the entry's debits equal its credits in total"],
+  "The narration says what happened and references the source document (e.g. 'Purchase of van, invoice #V-2231'). The ledger reference column records account numbers once posted.");
+C("c3-11", 3, 2, "N1D2", "The accounts receivable control account should equal:",
+  ["The total of the individual customer accounts in the debtors ledger", "The total of credit sales recorded in the sales journal this period", "The amount of cash received from customers during the period", "The total of the individual supplier accounts in the creditors ledger"],
+  "The control account is the general ledger summary of the debtors (subsidiary) ledger. Credit sales for the period are only one movement in it. The creditors ledger supports accounts payable.");
+C("c3-12", 3, 1, "N1D2", "In which special journal does a business record credit sales?",
+  ["Sales journal", "Cash receipts journal", "General journal", "Purchases journal"],
+  "Credit sales go to the sales journal. Cash sales go to the cash receipts journal. The general journal is for anything that doesn't fit a special journal, such as corrections and balance day adjustments.");
+C("c3-13", 3, 1, "N1D3", "A suspense account is used to:",
+  ["Hold a trial balance difference until the errors are found", "Record transactions whose amounts are still being negotiated", "Hold revenue received in advance until the work is done", "Accumulate the profit or loss before closing it to equity"],
+  "Suspense temporarily holds the TB difference. It is cleared by correcting entries and must be zero in the final accounts. Revenue in advance is unearned revenue. The profit or loss summary account is used in closing entries (Topic 7).");
+C("c3-14", 3, 1, "N1D4", "Which source document supports a credit sale?",
+  ["A tax invoice issued to the customer", "A purchase order from the customer", "A remittance advice from the customer", "A delivery docket signed by the customer"],
+  "The tax invoice evidences the credit sale and supports Dr AR / Cr Revenue (/ Cr GST payable). A purchase order or delivery docket supports matching but usually triggers no entry. A remittance advice tells you which invoices a payment covers.");
+C("c3-15", 3, 2, "N1D3", "Wages of $2,500 were posted to the ledger as $2,050 on the debit side only, and the $450 TB difference was put into suspense. The correction is:",
+  ["Dr Wages expense 450 / Cr Suspense 450", "Dr Suspense 450 / Cr Wages expense 450", "Dr Wages expense 2,500 / Cr Suspense 2,500", "Dr Wages expense 450 / Cr Cash 450"],
+  "Wages are $450 short on the debit side. Debits were short, so suspense was opened with a $450 debit to balance the TB. Debit Wages 450 and credit Suspense 450 to clear it. Cash was posted correctly, so it doesn't change.");
+C("c3-16", 3, 2, "N1D3", "Rent of $1,200 was debited to Wages expense. Which is true?",
+  ["The TB still balances; profit is unchanged", "The TB is out by $1,200; profit is unchanged", "The TB still balances; profit is overstated", "The TB is out by $2,400; profit is understated"],
+  "Both accounts are expenses, so total expenses and profit are right; only the split is wrong. The debit was posted, so the TB balances. Correct with Dr Rent expense 1,200 / Cr Wages expense 1,200.");
+C("c3-17", 3, 1, "N1D2", "Using the chart of accounts numbering in the notes, account 2500 is most likely:",
+  ["Loan payable", "Motor vehicle", "Service revenue", "Share capital"],
+  "1000–1999 assets, 2000–2999 liabilities, 3000–3999 equity, 4000–4999 revenue, 5000–6999 expenses. 2500 is a liability.");
+C("c3-18", 3, 1, "N1D4", "GST collected on a sale is recorded as:",
+  ["A liability owed to the ATO", "Part of the service revenue", "An asset receivable from the ATO", "An expense of making the sale"],
+  "GST collected is held for the ATO, so it is a liability (GST payable). Revenue is recorded excluding GST. GST paid on purchases is the asset (GST receivable).");
+C("c3-19", 3, 1, "N1D3", "A single ledger balance was listed on the wrong side of the trial balance. The difference between the totals is:",
+  ["Twice the amount of that balance", "Exactly the amount of that balance", "Half the amount of that balance", "Always a number divisible by 9"],
+  "The balance is missing from one column and added to the other, so the gap is double. Halve the difference to find the balance to look for. 'Divisible by 9' is the transposition test.");
+C("c3-20", 3, 1, "N1D1", "Under double entry, every journal entry must:",
+  ["Have total debits equal to total credits", "Have exactly one debit and one credit line", "Include at least one line to a cash account", "Debit either an asset or an expense account"],
+  "Debits must equal credits in total. A compound entry can have several lines (e.g. the van bought with cash and a loan). Many entries involve no cash at all.");
+C("c3-21", 3, 1, "N1D1", "Accumulated depreciation is:",
+  ["A contra-asset account with a normal credit balance", "A liability account with a normal credit balance", "An expense account with a normal debit balance", "An asset account with a normal debit balance"],
+  "It's a contra-asset: it sits against the asset it relates to and carries a credit balance. Depreciation expense (debit) is the income statement side.");
+C("c3-22", 3, 2, "N1D3", "Debit and credit errors of $300 each were made in two different accounts and cancel out. This is:",
+  ["A compensating error", "An error of commission", "A transposition error", "An error of original entry"],
+  "Compensating errors are two or more errors that cancel each other out, so the TB still balances. An error of original entry is one wrong amount used on both sides of a single entry.");
+C("c3-23", 3, 2, "N1D3", "A cash sale of $720 was recorded as $270 on both sides. What type of error is it, and does the TB balance?",
+  ["Original entry; the TB balances", "Transposition; the TB is out by $450", "Original entry; the TB is out by $450", "Commission; the TB balances"],
+  "The wrong amount was used on both sides, so it's an error of original entry and the TB balances. It would only be a TB-detected transposition if the digits were swapped on one side only. Correction: Dr Cash 450 / Cr Service revenue 450.");
+
+// ---------- COURSE CARDS (recall, from the Week 1 notes) ----------
+K("k1-01", 1, 1, "N1D1", "Name the five elements of financial statements.", "Assets, liabilities, equity, income and expenses.");
+K("k1-02", 1, 1, "N1D1", "Define an asset under the Conceptual Framework.", "A present economic resource controlled by the entity as a result of past events. An economic resource is a right that has the potential to produce economic benefits.");
+K("k1-03", 1, 1, "N1D1", "Define a liability under the Conceptual Framework.", "A present obligation of the entity to transfer an economic resource as a result of past events.");
+K("k1-04", 1, 2, "N1D1", "Define income under the Conceptual Framework.", "Increases in assets or decreases in liabilities that increase equity, other than those relating to contributions from equity holders.");
+K("k1-05", 1, 2, "N1D1", "Define expenses under the Conceptual Framework.", "Decreases in assets or increases in liabilities that decrease equity, other than those relating to distributions to equity holders.");
+K("k1-06", 1, 1, "CF", "List the two fundamental and four enhancing qualitative characteristics.", "Fundamental: relevance and faithful representation.\nEnhancing: comparability, verifiability, timeliness and understandability.");
+K("k1-07", 1, 2, "N1D1", "What are the recognition criteria under the current Conceptual Framework?", "Recognise an item that meets an element definition only if doing so provides relevant information and a faithful representation. 'Probable' and 'reliably measurable' are no longer stand-alone tests; uncertainty feeds into the two judgements.");
+K("k1-08", 1, 1, "CF", "Who are the primary users of general purpose financial reports, and why them?", "Existing and potential investors, lenders and other creditors. They can't require the entity to give them information directly, so they rely on these reports.");
+K("k1-09", 1, 1, "CF", "State the going concern assumption.", "The statements are prepared assuming the entity will continue operating for the foreseeable future, with no intention or need to liquidate or materially curtail its operations.");
+K("k1-10", 1, 1, "HB", "Compare the liability of owners in a sole trader business, a partnership and a company.", "Sole trader: unlimited personal liability.\nPartnership: partners are jointly and severally liable, without limit.\nCompany: shareholders' liability is limited to any amount unpaid on their shares.");
+K("k1-11", 1, 1, "N1D1", "Give the four 'common traps' on recognising elements from the notes.", "1. Staff skill or loyalty isn't an asset (not controlled).\n2. An unperformed signed order (executory contract) is generally not recognised.\n3. Dividends aren't an expense; they reduce equity directly.\n4. An owner contribution isn't income; it goes to share capital or capital.");
+K("k2-01", 2, 1, "N1D1", "State the accounting equation and its expanded form.", "A = L + E\nA = L + Share capital + Opening retained earnings + Income − Expenses − Dividends");
+K("k2-02", 2, 1, "N1D1", "What replace share capital and dividends for a sole trader?", "Capital replaces share capital, and Drawings replace dividends.");
+K("k2-03", 2, 1, "N1D1", "In what two ways can a transaction keep the accounting equation balanced?", "Both sides change by the same amount (e.g. borrow cash: A up, L up), or two items on the same side move in opposite directions (e.g. buy supplies for cash: one asset up, another down).");
+K("k2-04", 2, 2, "N1D1", "Coastline Cleaning, July: revenue $11,000, expenses $4,000, dividend $1,000. What is profit, and why?", "Profit is $7,000 (11,000 − 4,000). The dividend is a distribution to owners, so it reduces equity but not profit.");
+K("k2-05", 2, 2, "N1D1", "Coastline at 31 July: give total assets, total liabilities and total equity.", "Assets $76,800 (cash 41,800 + AR 3,000 + supplies 2,000 + van 30,000).\nLiabilities $20,800 (AP 800 + loan 20,000).\nEquity $56,000 (capital 50,000 + revenue 11,000 − expenses 4,000 − dividends 1,000).");
+K("k2-06", 2, 1, "BX", "Name the four main financial statements and what each shows.", "Balance sheet: financial position at a date.\nIncome statement: financial performance for a period.\nStatement of changes in equity: movements in equity for a period.\nStatement of cash flows: cash in and out for a period.");
+K("k2-07", 2, 2, "N1D5", "Why does revenue differ from cash received under accrual accounting? Give the notes' example.", "Revenue is recorded when earned, not when cash arrives. Credit services $9,000 + cash services $4,000 = revenue $13,000. Cash in = 4,000 cash services + 6,500 collected from debtors = $10,500.");
+K("k2-08", 2, 1, "N1D1", "Is an owner putting $10,000 into the business income? Give the entry for a sole trader.", "No. It's a contribution from equity holders, not income.\nDr Cash 10,000 / Cr Capital 10,000.");
+K("k3-01", 3, 1, "N1D1", "What does DEAD CLIC stand for?", "Debit increases: Dividends/drawings, Expenses, Assets.\nCredit increases: Liabilities, Income, Capital (equity).");
+K("k3-02", 3, 1, "N1D2", "What must every general journal entry include?", "The date; debits first; credits indented below; amounts; the ledger reference once posted; and a narration explaining the transaction and pointing to its source document.");
+K("k3-03", 3, 1, "N1D2", "Give the typical chart of accounts number ranges.", "1000–1999 assets\n2000–2999 liabilities\n3000–3999 equity\n4000–4999 revenue\n5000–6999 expenses");
+K("k3-04", 3, 1, "N1D2", "How do you balance a T-account?", "Add both sides. Put the difference on the smaller side as 'balance c/d' so both totals agree. Bring it down on the opposite side as 'balance b/d' for the next period.");
+K("k3-05", 3, 2, "N1D3", "List five kinds of error the trial balance DOES catch.", "One side of an entry not posted; different amounts posted to debit and credit; an addition error in an account; a balance on the wrong side (difference is double); a transposition on one side (difference divisible by 9).");
+K("k3-06", 3, 2, "N1D3", "List the six kinds of error the trial balance does NOT catch.", "Omission, commission, principle, original entry, complete reversal and compensating errors.");
+K("k3-07", 3, 1, "N1D3", "What three steps do you use to work out any correcting entry?", "1. What was recorded?\n2. What should have been recorded?\n3. What entry turns (1) into (2)?");
+K("k3-08", 3, 2, "N1D3", "Why does correcting a complete reversal need double the amount?", "You must cancel the wrong entry (1×) and record the correct entry (1×). Correcting by the amount once only returns the accounts to zero, with the transaction still unrecorded.");
+K("k3-09", 3, 1, "N1D2", "What is a control account?", "A general ledger account (e.g. accounts receivable) whose balance should equal the total of the individual accounts in its subsidiary ledger (e.g. the debtors ledger).");
+K("k3-10", 3, 1, "N1D2", "Name the four special journals.", "Sales journal (credit sales), purchases journal (credit purchases), cash receipts journal and cash payments journal.");
+K("k3-11", 3, 2, "N1D2", "Why does a debtors ledger that doesn't reconcile to its control account matter in insolvency work?", "It's a sign of poor financial records. Failing to keep proper financial records can trigger the presumption of insolvency in s 588E(4) of the Corporations Act.");
+K("k3-12", 3, 1, "N1D4", "How do you find the GST in a GST-inclusive price?", "Divide by 11. GST is 1/11 of the inclusive price (e.g. $880 → $80).", { scope: "CAF306" });
+K("k3-13", 3, 2, "N1D4", "Name the three types of supply for GST and how they differ.", "Taxable: charge GST, claim credits.\nGST-free (basic food, most health, exports): no GST charged, but credits can still be claimed.\nInput-taxed (financial supplies, residential rent): no GST charged and no credits on related purchases.", { scope: "CAF306" });
+
+// ---------- GLOSSARY ----------
+G("g-asset", 1, "Asset", "A present economic resource controlled by the entity as a result of past events.", "Something you control now that can bring in value.");
+G("g-liab", 1, "Liability", "A present obligation of the entity to transfer an economic resource as a result of past events.", "Something you owe now because of something that already happened.");
+G("g-equity", 1, "Equity", "The residual interest in the assets of the entity after deducting all its liabilities.", "What's left for the owners.");
+G("g-income", 1, "Income", "Increases in assets or decreases in liabilities that increase equity, other than contributions from equity holders.", "Earnings, not owner top-ups.");
+G("g-exp", 1, "Expenses", "Decreases in assets or increases in liabilities that decrease equity, other than distributions to equity holders.", "Costs of running the business, not dividends.", ["expense"]);
+G("g-relev", 1, "Relevance", "Information is relevant if it can make a difference to users' decisions, through predictive value, confirmatory value or both.", "It would change what someone decides.");
+G("g-faith", 1, "Faithful representation", "Information that depicts the substance of what it claims to represent, being complete, neutral and free from error.", "It shows what really happened, without bias.");
+G("g-mater", 1, "Materiality", "Information is material if omitting, misstating or obscuring it could reasonably be expected to influence users' decisions.", "Big enough, or sensitive enough, to matter to a reader.");
+G("gx-compar", 1, "Comparability", "The enhancing characteristic that lets users identify similarities and differences between items, across entities and over time.", "You can line it up against last year or a competitor.");
+G("gx-verif", 1, "Verifiability", "Different knowledgeable, independent observers could reach consensus that a depiction is a faithful representation.", "Someone else could check it and agree.");
+G("gx-timely", 1, "Timeliness", "Having information available to decision-makers in time to be capable of influencing their decisions.", "It arrives while it can still help.");
+G("gx-under", 1, "Understandability", "Classifying, characterising and presenting information clearly and concisely for users with reasonable business knowledge.", "Clear to a reader who knows the basics.");
+G("g-gc", 1, "Going concern", "The assumption that the entity will continue operating for the foreseeable future, with no intention or need to liquidate.", "The business is expected to keep trading.");
+G("g-accrual", 1, "Accrual basis", "Recording the effects of transactions in the periods in which they occur, even if cash is received or paid in another period.", "Count it when it happens, not when the cash moves.");
+G("gx-entity", 1, "Entity concept", "The business is treated as separate from its owners for accounting, so only its own transactions are recorded.", "Keep the owner's personal spending out of the books.", ["separate entity", "entity assumption"]);
+G("gx-gpfr", 1, "General purpose financial report", "A report meeting the common information needs of users who cannot require an entity to prepare reports for their specific needs.", "The standard annual accounts anyone outside can read.", ["gpfr"]);
+G("gx-prud", 1, "Prudence", "The exercise of caution when making judgements under conditions of uncertainty, supporting neutrality.", "Be careful with estimates, but don't deliberately lowball.");
+G("gx-hcost", 1, "Historical cost", "A measurement basis using the consideration paid to acquire an asset, plus transaction costs.", "What you paid for it.");
+G("gx-fv", 1, "Fair value", "The price that would be received to sell an asset or paid to transfer a liability in an orderly transaction between market participants at measurement date.", "What it would sell for today.");
+G("gx-ltd", 1, "Limited liability", "The owners' liability for the entity's debts is limited to the amount unpaid on their shares.", "Owners can't lose more than they put in.");
+G("g-contrib", 2, "Contribution from equity holders", "An owner's investment of resources into the entity, which increases equity but is not income.", "Owners putting money in.", ["capital contribution", "contribution"]);
+G("g-distrib", 2, "Distribution to equity holders", "A transfer of resources to owners in their capacity as owners, such as dividends or drawings, which reduces equity but is not an expense.", "Paying the owners, not running costs.", ["distribution", "dividends", "drawings"]);
+G("g-drawings", 2, "Drawings", "Assets withdrawn from a sole trader or partnership by an owner for personal use, recorded as a reduction in equity.", "The owner taking money out for themselves.");
+G("g-execut", 2, "Executory contract", "A contract under which neither party has performed any obligations, or both have partly performed to an equal extent.", "A signed deal nobody has acted on yet.");
+G("gx-profit", 2, "Profit", "Income minus expenses for a period.", "What you earned, less what it cost.", ["net profit"]);
+G("gx-curasset", 2, "Current asset", "An asset expected to be realised, sold or used within 12 months or the normal operating cycle, or held for trading, or cash.", "Turns into cash within a year.");
+G("gx-re", 2, "Retained earnings", "Accumulated profits not yet distributed to owners as dividends.", "Profits the company has kept.", ["retained profits"]);
+G("gx-unearned", 2, "Unearned revenue", "A liability for cash received in advance for goods or services not yet provided.", "Paid upfront for work you still owe.", ["revenue received in advance", "income in advance"]);
+G("gx-prepaid", 2, "Prepaid expense", "An asset for amounts paid in advance for benefits to be received in a later period.", "Paid upfront for something you'll use later.", ["prepayment"]);
+G("gx-ar", 2, "Accounts receivable", "Amounts owed to the entity by customers for goods or services supplied on credit.", "Money customers owe you.", ["debtors", "trade receivables"]);
+G("gx-ap", 2, "Accounts payable", "Amounts the entity owes to suppliers for goods or services bought on credit.", "Money you owe suppliers.", ["creditors", "trade payables"]);
+G("g-debit", 3, "Debit", "An entry on the left side of an account; it increases assets, expenses and dividends.", "The left-hand column.", ["dr"]);
+G("g-credit", 3, "Credit", "An entry on the right side of an account; it increases liabilities, income and equity.", "The right-hand column.", ["cr"]);
+G("g-normal", 3, "Normal balance", "The side of an account (debit or credit) that increases it, where its balance usually sits.", "The side where the account usually lives.");
+G("g-contra", 3, "Contra account", "An account with a balance opposite to the normal balance of the account it offsets, such as accumulated depreciation.", "An account that reduces another one.", ["contra-asset", "contra asset"]);
+G("g-journal", 3, "Journal", "The book of original entry, where transactions are recorded in date order before posting to the ledger.", "The diary of transactions.", ["general journal"]);
+G("g-ledger", 3, "General ledger", "The collection of all the entity's accounts, each showing the transactions and balance for one item.", "One page per account.", ["ledger"]);
+G("g-posting", 3, "Posting", "Transferring journal entries to the relevant ledger accounts.", "Copying journal lines into the accounts.");
+G("g-narr", 3, "Narration", "A short description beneath a journal entry explaining the transaction and referencing its source document.", "The note saying what happened.");
+G("g-coa", 3, "Chart of accounts", "A numbered list of all the accounts in the general ledger, grouped by class.", "The index of accounts.");
+G("g-tb", 3, "Trial balance", "A list of all ledger balances at a date, in debit and credit columns, used to check total debits equal total credits.", "A check that the books add up.", ["tb"]);
+G("g-susp", 3, "Suspense account", "A temporary account holding a trial balance difference until the errors are found and corrected.", "A holding pen for an unexplained difference.", ["suspense"]);
+G("g-control", 3, "Control account", "A general ledger account whose balance equals the total of the accounts in a subsidiary ledger.", "The summary total for a group of customer or supplier accounts.");
+G("g-subled", 3, "Subsidiary ledger", "A ledger holding individual accounts (e.g. each customer) that support a control account.", "The detail behind the control total.", ["debtors ledger", "creditors ledger"]);
+G("g-specj", 3, "Special journal", "A journal for one type of frequent transaction (sales, purchases, cash receipts, cash payments), posted in totals.", "A dedicated book for routine transactions.");
+G("g-srcdoc", 3, "Source document", "Evidence of a transaction, such as an invoice, receipt or bank statement, from which journal entries are made.", "The paperwork proving it happened.");
+G("g-principle", 3, "Error of principle", "An amount recorded in the wrong class of account, e.g. an expense debited to an asset.", "Wrong type of account.");
+G("g-commiss", 3, "Error of commission", "An amount recorded in the right class but the wrong account, e.g. the wrong customer's account.", "Right type, wrong account.");
+G("g-origent", 3, "Error of original entry", "The wrong amount used on both sides of an entry, so the trial balance still balances.", "Wrong number, entered consistently.");
+G("g-reversal", 3, "Complete reversal", "An entry with the correct accounts and amount but the debit and credit swapped.", "Right accounts, wrong sides.", ["complete reversal of entries", "reversal error"]);
+G("g-compens", 3, "Compensating errors", "Two or more errors that cancel each other out, so the trial balance still balances.", "Mistakes that hide each other.", ["compensating error"]);
+G("g-transp", 3, "Transposition error", "Two digits swapped when recording an amount; the resulting difference is divisible by 9.", "Swapped digits, like 2,500 as 2,050.", ["transposition"]);
+G("g-compound", 3, "Compound entry", "A journal entry with more than one debit or more than one credit line.", "An entry with three or more lines.", ["compound journal entry"]);
+// ===== GENERATED QUESTIONS: every number and distractor is computed =====
+function rngFrom(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function ri(r, lo, hi, step) { step = step || 1; var n = Math.floor((hi - lo) / step) + 1; return lo + Math.floor(r() * n) * step; }
+function pick(r, arr) { return arr[Math.floor(r() * arr.length)]; }
+function shuffleR(r, arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fm(n, cents) { var neg = n < 0; var v = Math.abs(n); var s = cents ? v.toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString("en-AU"); return (neg ? "−$" : "$") + s; }
+function fn(n) { return Math.round(n).toLocaleString("en-AU"); }
+function tbl(head, rows, cls) { var h = "<div class=\"tw\"><table class=\"qt " + (cls || "") + "\"><thead><tr>" + head.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>"; rows.forEach(function (r) { h += "<tr>" + r.map(function (c, i) { return "<td" + (typeof c === "number" || /^[−$\d]/.test(String(c)) && i > 0 ? " class=\"n\"" : "") + ">" + (typeof c === "number" ? fn(c) : c) + "</td>"; }).join("") + "</tr>"; }); return h + "</tbody></table></div>"; }
+function xl(cols, rows) { // spreadsheet grid with row numbers and column letters
+  var h = "<div class=\"tw\"><table class=\"qt xl\"><thead><tr><th></th>" + cols.map(function (c, i) { return "<th>" + String.fromCharCode(65 + i) + "</th>"; }).join("") + "</tr></thead><tbody><tr><td class=\"rn\">1</td>" + cols.map(function (c) { return "<td class=\"hd\">" + c + "</td>"; }).join("") + "</tr>";
+  rows.forEach(function (r, ri2) { h += "<tr><td class=\"rn\">" + (ri2 + 2) + "</td>" + r.map(function (c) { return "<td" + (typeof c === "number" ? " class=\"n\"" : "") + ">" + (typeof c === "number" ? c.toLocaleString("en-AU", { maximumFractionDigits: 2 }) : c) + "</td>"; }).join("") + "</tr>"; });
+  return h + "</tbody></table></div>";
+}
+var GENS = [];
+function N(o) { GENS.push(o); }
+
+// ---------- Topic 2 ----------
+N({ id: "n2-solve", set: "calc", subj: "FA", t: 2, d: 1, src: "N1D1", title: "Missing figure in the accounting equation",
+  gen: function (r) {
+    var A = ri(r, 180, 640, 5) * 1000, CL = ri(r, 15, 80) * 1000, NCL = ri(r, 30, 160) * 1000, SC = ri(r, 40, 150) * 1000;
+    var RE = A - CL - NCL - SC; if (RE < 5000) return null;
+    return { kind: "num", q: "Harbourside Pty Ltd, balance sheet at 30 June:" + tbl(["Item", "Amount"], [["Total assets", fm(A)], ["Current liabilities", fm(CL)], ["Non-current liabilities", fm(NCL)], ["Share capital", fm(SC)], ["Retained earnings", "?"]]) + "What is retained earnings?",
+      ans: RE, traps: [{ v: A - CL - SC, why: "Left out the non-current liabilities." }, { v: A - NCL - SC, why: "Left out the current liabilities." }, { v: A - CL - NCL + SC, why: "Added share capital instead of deducting it." }],
+      steps: [{ label: "Total liabilities", v: CL + NCL }, { label: "Total equity", v: A - CL - NCL }],
+      hints: ["Retained earnings is part of equity, and equity is what's left of the assets after all liabilities.", "Total liabilities = current + non-current. Equity = assets − liabilities. Retained earnings = equity − share capital.", "RE = A − (CL + NCL) − SC"],
+      x: "Liabilities = " + fm(CL) + " + " + fm(NCL) + " = " + fm(CL + NCL) + ". Equity = " + fm(A) + " − " + fm(CL + NCL) + " = " + fm(A - CL - NCL) + ". Retained earnings = " + fm(A - CL - NCL) + " − " + fm(SC) + " = <b>" + fm(RE) + "</b>." };
+  } });
+N({ id: "n2-closeq", set: "calc", subj: "FA", t: 2, d: 1, src: "N1D5", title: "Closing equity",
+  gen: function (r) {
+    var O = ri(r, 30, 160) * 1000, C = pick(r, [0, ri(r, 5, 40) * 1000]), R = ri(r, 40, 220) * 1000, E = Math.round(R * (0.55 + r() * 0.35) / 1000) * 1000, D = ri(r, 2, 15) * 1000;
+    var P = R - E, ans = O + C + P - D;
+    var cap = C ? "New shares issued for cash: " + fm(C) + "." : "No new shares were issued.";
+    var t3 = C ? { v: O + P - D, why: "Left out the new share capital." } : { v: O + R - D, why: "Left out the expenses." };
+    return { kind: "num", q: "A company's opening equity was " + fm(O) + ". During the year revenue was " + fm(R) + ", expenses were " + fm(E) + " and dividends of " + fm(D) + " were paid. " + cap + " What is closing equity?",
+      ans: ans, traps: [{ v: O + C + P + D, why: "Added the dividends. Dividends reduce equity." }, { v: O + C + P - 2 * D, why: "Deducted dividends twice (once as an expense, once as a distribution). Dividends never reduce profit." }, t3],
+      steps: [{ label: "Profit for the year", v: P }],
+      hints: ["Equity moves for three reasons: owners put money in, the business makes a profit or loss, and owners take money out.", "Opening equity + new capital + profit − dividends = closing equity.", "Closing = O + C + (R − E) − D"],
+      x: "Profit = " + fm(R) + " − " + fm(E) + " = " + fm(P) + ". Closing equity = " + fm(O) + (C ? " + " + fm(C) : "") + " + " + fm(P) + " − " + fm(D) + " = <b>" + fm(ans) + "</b>." };
+  } });
+N({ id: "n2-profit", set: "calc", subj: "FA", t: 2, d: 3, src: "N1D5", title: "Profit from balance sheet movements",
+  gen: function (r) {
+    var A0 = ri(r, 150, 400, 5) * 1000, L0 = Math.round(A0 * (0.3 + r() * 0.3) / 1000) * 1000, E0 = A0 - L0;
+    var C = ri(r, 0, 4) * 5000, D = ri(r, 2, 12) * 1000, P = ri(r, 8, 60) * 1000;
+    var E1 = E0 + C + P - D, L1 = L0 + ri(r, -20, 30) * 1000; if (L1 < 5000) return null; var A1 = L1 + E1;
+    var dE = E1 - E0;
+    var caps = C ? "During the year the owners contributed " + fm(C) + " of new capital" : "No new capital was contributed during the year";
+    return { kind: "num", q: tbl(["", "1 July", "30 June"], [["Total assets", fm(A0), fm(A1)], ["Total liabilities", fm(L0), fm(L1)]]) + caps + ", and dividends of " + fm(D) + " were paid. What was profit for the year?",
+      ans: P, traps: [{ v: dE, why: "Used the change in equity only, ignoring capital and dividends." }, { v: dE - C - D, why: "Deducted dividends. Dividends had already reduced equity, so add them back." }, { v: (A1 - A0) - C + D, why: "Used the change in assets instead of the change in equity." }],
+      steps: [{ label: "Opening equity", v: E0 }, { label: "Closing equity", v: E1 }],
+      hints: ["Profit is the change in equity that didn't come from owners putting money in or taking it out.", "Opening equity = A − L at 1 July; closing equity = A − L at 30 June. Then strip out capital and dividends.", "Profit = (E₁ − E₀) − capital + dividends"],
+      x: "Opening equity = " + fm(A0) + " − " + fm(L0) + " = " + fm(E0) + ". Closing equity = " + fm(A1) + " − " + fm(L1) + " = " + fm(E1) + ". Change = " + fm(dE) + ". Profit = " + fm(dE) + (C ? " − " + fm(C) : "") + " + " + fm(D) + " = <b>" + fm(P) + "</b>." };
+  } });
+N({ id: "n2-cash", set: "calc", subj: "FA", t: 2, d: 2, src: "N1D1", title: "Closing cash from a list of transactions",
+  gen: function (r) {
+    var open = ri(r, 2, 20) * 1000, rows = [], cash = 0, rec = 0, pay = 0;
+    var inv = ri(r, 4, 15) * 1000, sup = ri(r, 10, 40) * 100, eq = ri(r, 15, 40) * 1000, eqc = ri(r, 3, 8) * 1000, div = ri(r, 5, 20) * 100;
+    var pool = [
+      function () { var v = ri(r, 10, 50) * 100; rows.push(["Cash cleaning jobs completed", v]); rec += v; },
+      function () { var v = ri(r, 15, 40) * 100; rows.push(["Wages paid", -v]); pay += v; },
+      function () { var v = Math.round(inv * (0.3 + r() * 0.5) / 100) * 100; rows.push(["Client pays part of an earlier invoice", v]); rec += v; },
+      function () { var v = Math.round(sup * (0.3 + r() * 0.6) / 100) * 100; rows.push(["Paid a supplier part of the amount owed", -v]); pay += v; },
+      function () { var v = ri(r, 8, 25) * 100; rows.push(["Rent paid for the month", -v]); pay += v; }
+    ];
+    var chosen = shuffleR(r, pool).slice(0, 3);
+    var lines = [["Invoice a client for services, " + fm(inv)], ["Buy cleaning supplies on credit, " + fm(sup)], ["Buy a van for " + fm(eq) + ": " + fm(eqc) + " in cash, the rest on a bank loan"], ["Declare and pay a dividend, " + fm(div)]];
+    pay += eqc + div;
+    chosen.forEach(function (f) { f(); });
+    var all = shuffleR(r, lines.concat(rows.map(function (x) { return [x[0] + ", " + fm(Math.abs(x[1]))]; })));
+    var ans = open + rec - pay;
+    var trapEq = pick(r, [0, 1]) ? { v: ans - (eq - eqc), why: "Deducted the full price of the van. Only " + fm(eqc) + " was paid in cash; the loan covered the rest." } : { v: ans + div, why: "Left out the dividend. It isn't an expense, but it is still a cash payment." };
+    return { kind: "num", q: "A cleaning company has opening cash of " + fm(open) + ". During the month:<ul class=\"ql\">" + all.map(function (a) { return "<li>" + a[0] + "</li>"; }).join("") + "</ul>What is the closing cash balance?",
+      ans: ans, traps: [{ v: ans + inv, why: "Counted the invoice as cash. Invoicing creates a receivable, not cash." }, { v: ans - sup, why: "Deducted the credit purchase of supplies. Buying on credit creates a payable; no cash moves." }, trapEq],
+      steps: [{ label: "Total cash received", v: rec }, { label: "Total cash paid", v: pay }],
+      hints: ["Only transactions where cash actually changes hands affect cash. Credit sales and credit purchases don't.", "List each line as receipt, payment or no cash. Check how much of the van was paid in cash.", "Closing cash = opening + receipts − payments"],
+      x: "Receipts: " + fm(rec) + ". Payments: " + fm(pay) + " (including the " + fm(eqc) + " cash part of the van and the " + fm(div) + " dividend). The invoice and the credit purchase move no cash. Closing cash = " + fm(open) + " + " + fm(rec) + " − " + fm(pay) + " = <b>" + fm(ans) + "</b>." };
+  } });
+N({ id: "n2-revcash", set: "calc", subj: "FA", t: 2, d: 2, src: "N1D5", title: "Accrual revenue versus cash received",
+  gen: function (r) {
+    var S = ri(r, 20, 90) * 500, Cs = ri(r, 8, 40) * 500, R = Math.round(S * (0.4 + r() * 0.5) / 500) * 500, U = ri(r, 4, 16) * 500;
+    var askRev = r() < 0.6;
+    var stem = "In March a consulting firm (ignore GST):<ul class=\"ql\"><li>invoiced clients " + fm(S) + " for work completed in March</li><li>did " + fm(Cs) + " of work paid for in cash on the day</li><li>collected " + fm(R) + " from clients for March invoices</li><li>received a " + fm(U) + " deposit for work it will do in April</li></ul>";
+    if (askRev) return { kind: "num", q: stem + "What revenue should be recognised for March?", ans: S + Cs,
+      traps: [{ v: Cs + R, why: "Used cash received from work (cash basis). Revenue is recognised when earned." }, { v: S + Cs + U, why: "Included the April deposit. It's unearned revenue, a liability." }, { v: S + Cs + R, why: "Counted the collections again. They were already in revenue when invoiced." }],
+      hints: ["Revenue is earned when the work is done, whether or not cash has arrived.", "Count work completed in March, on credit or for cash. Ignore collections and deposits.", "Revenue = credit work + cash work"],
+      x: "Revenue = " + fm(S) + " + " + fm(Cs) + " = <b>" + fm(S + Cs) + "</b>. Collections settle receivables already counted as revenue. The deposit is unearned revenue (Dr Cash / Cr Unearned revenue)." };
+    var cash = Cs + R + U;
+    return { kind: "num", q: stem + "How much cash came in during March?", ans: cash,
+      traps: [{ v: S + Cs, why: "Gave revenue, not cash received." }, { v: Cs + R, why: "Left out the deposit. It isn't revenue yet, but the cash has arrived." }, { v: S + Cs + U, why: "Counted the invoices as cash instead of the collections." }],
+      hints: ["Cash is about money arriving, regardless of when it's earned.", "Add every line where cash was received; skip lines that only create a receivable.", "Cash in = cash work + collections + deposit"],
+      x: "Cash in = " + fm(Cs) + " + " + fm(R) + " + " + fm(U) + " = <b>" + fm(cash) + "</b>. The " + fm(S) + " of invoices is revenue but not cash until collected." };
+  } });
+N({ id: "n2-accbal", set: "calc", subj: "FA", t: 2, d: 1, src: "N1D5", title: "Closing balance of an account",
+  gen: function (r) {
+    var type = pick(r, ["AR", "AP"]), O = ri(r, 3, 20) * 500, inc = ri(r, 10, 40) * 500, dec = Math.round((O + inc) * (0.4 + r() * 0.5) / 500) * 500;
+    var ans = O + inc - dec; if (ans <= 0) return null;
+    var nm = type === "AR" ? "Accounts receivable" : "Accounts payable", side = type === "AR" ? "Dr" : "Cr";
+    var qtxt = type === "AR" ? nm + " opened the month at " + fm(O) + " " + side + ". Credit sales were " + fm(inc) + " and customers paid " + fm(dec) + "." : nm + " opened the month at " + fm(O) + " " + side + ". Credit purchases were " + fm(inc) + " and payments to suppliers were " + fm(dec) + ".";
+    var t1 = O - inc + dec, t1ok = t1 > 0 && t1 !== ans; return { kind: "num", q: qtxt + " What is the closing balance?", ans: ans,
+      traps: [{ v: t1ok ? t1 : O + inc + dec, why: t1ok ? "Treated the movements in the wrong direction." : "Added the " + (type === "AR" ? "receipts" : "payments") + " instead of deducting them." }, { v: inc - dec, why: "Forgot the opening balance." }, { v: O + inc, why: "Ignored the " + (type === "AR" ? "cash received" : "payments made") + "." }],
+      hints: [type === "AR" ? "Receivables grow when you sell on credit and shrink when customers pay." : "Payables grow when you buy on credit and shrink when you pay suppliers.", "Opening balance, plus the increases, less the decreases.", "Closing = opening + increases − decreases"],
+      x: fm(O) + " + " + fm(inc) + " − " + fm(dec) + " = <b>" + fm(ans) + " " + side + "</b>." };
+  } });
+N({ id: "n2-effect", set: "calc", subj: "FA", t: 2, d: 1, src: "N1D1", title: "Effect of a transaction on A, L and E",
+  gen: function (r) {
+    var X = ri(r, 2, 40) * 500, Y = Math.round(X * (0.2 + r() * 0.5) / 500) * 500; if (Y === 0 || Y === X) return null;
+    var e = function (a, l, q) { var s = function (v) { return v === 0 ? "no change" : (v > 0 ? "+" : "−") + fn(Math.abs(v)); }; return "A " + s(a) + "; L " + s(l) + "; E " + s(q); };
+    var T = [
+      { s: "Buys equipment costing " + fm(X) + ", paying " + fm(Y) + " in cash and owing the rest", c: [X - Y, X - Y, 0], w: [[X, X - Y, Y, "Forgot that cash went down by " + fm(Y) + "."], [X - Y, X - Y, -(X - Y), "Treated the equipment as an expense."], [X, X, 0, "Recorded the full cost on credit, ignoring the cash paid."]] },
+      { s: "Repays " + fm(X) + " of a bank loan in cash", c: [-X, -X, 0], w: [[-X, 0, -X, "Treated the repayment as an expense."], [0, -X, X, "Treated the repayment as a gain."], [-X, X, -2 * X, "Moved the liability in the wrong direction."]] },
+      { s: "Collects " + fm(X) + " from a customer who owed money", c: [0, 0, 0], w: [[X, 0, X, "Treated the collection as revenue. It was earned when invoiced."], [X, X, 0, "Created a liability; nothing is owed."], [-X, 0, -X, "Moved assets the wrong way."]] },
+      { s: "Pays a " + fm(X) + " dividend in cash", c: [-X, 0, -X], w: [[0, 0, 0, "Dividends still reduce cash and equity, even though they aren't an expense."], [-X, -X, 0, "Treated the dividend as paying off a liability (only true if it had been declared earlier and recorded as payable)."], [-X, 0, X, "Moved equity the wrong way."]] },
+      { s: "Receives an electricity bill for " + fm(X) + ", to be paid next month", c: [0, X, -X], w: [[0, 0, 0, "The expense is incurred now even though cash moves later (accrual basis)."], [-X, 0, -X, "Recorded it as paid in cash."], [X, X, 0, "Recorded an asset; there isn't one."]] },
+      { s: "Receives a " + fm(X) + " deposit for work to be done next month", c: [X, X, 0], w: [[X, 0, X, "Treated the deposit as revenue now. It's unearned until the work is done."], [0, X, -X, "Assets do rise: cash came in."], [X, -X, 2 * X, "Moved the liability the wrong way."]] }
+    ];
+    var t = pick(r, T); var opts = [{ text: e(t.c[0], t.c[1], t.c[2]), why: null }].concat(t.w.map(function (w) { return { text: e(w[0], w[1], w[2]), why: w[3] }; }));
+    return { kind: "choice", q: "A company " + t.s.charAt(0).toLowerCase() + t.s.slice(1) + ". What is the effect on assets (A), liabilities (L) and equity (E)?", opts: opts,
+      hints: ["Name the accounts that change, then classify each as A, L or E (income and expenses are part of E).", "Write the journal entry first: what's debited, what's credited?", "Check: change in A must equal change in L + change in E."],
+      x: "Correct effect: " + opts[0].text + ". The equation still balances: ΔA = ΔL + ΔE." };
+  } });
+
+// ---------- Topic 3 ----------
+N({ id: "n3-tbwrong", set: "calc", subj: "FA", t: 3, d: 1, src: "N1D3", title: "Balance on the wrong side of the TB",
+  gen: function (r) {
+    var b = ri(r, 11, 240) * 10 + pick(r, [0, 5]); var D = 2 * b, base = ri(r, 40, 180) * 1000 + ri(r, 0, 99) * 10;
+    var dr = base + b, cr = base - b; var debit = r() < 0.5;
+    return { kind: "num", q: "A trial balance shows total debits of " + fm(debit ? dr : cr) + " and total credits of " + fm(debit ? cr : dr) + ". The bookkeeper believes one balance has been listed on the wrong side. What amount should they look for?",
+      ans: b, traps: [{ v: D, why: "Used the whole difference. A balance on the wrong side causes a gap of double its amount." }, { v: D * 2, why: "Doubled the difference instead of halving it." }, (D % 9 === 0 && D / 9 !== b) ? { v: D / 9, why: "Divided by 9. That's the transposition test, not the wrong-side test." } : { v: Math.round(b / 2), why: "Halved twice. The gap is 2× the balance, so halve it once." }],
+      hints: ["A balance on the wrong side comes out of one column and goes into the other.", "Find the difference between the totals first.", "Balance = difference ÷ 2"],
+      x: "Difference = " + fm(D) + ". The balance is missing from one column and added to the other, so it equals half the difference: <b>" + fm(b) + "</b>." };
+  } });
+N({ id: "n3-transpose", set: "calc", subj: "FA", t: 3, d: 2, src: "N1D3", title: "Which transposition explains the difference?",
+  gen: function (r) {
+    function mk() { var d1 = ri(r, 1, 9), d2 = ri(r, 0, 9), d3 = ri(r, 0, 9), d4 = ri(r, 0, 9); return [d1, d2, d3, d4]; }
+    function val(d) { return d[0] * 1000 + d[1] * 100 + d[2] * 10 + d[3]; }
+    var opts = [], seen = {}, target = null, tries = 0;
+    while (opts.length < 4 && tries++ < 200) {
+      var d = mk(); var pos = ri(r, 0, 2); if (d[pos] === d[pos + 1] || (pos === 0 && d[1] === 0)) continue;
+      var s = d.slice(); var tmp = s[pos]; s[pos] = s[pos + 1]; s[pos + 1] = tmp;
+      var diff = Math.abs(val(d) - val(s)); if (seen[diff]) continue;
+      if (target === null) target = diff; seen[diff] = 1;
+      opts.push({ text: fm(val(d)) + " posted as " + fm(val(s)), why: opts.length ? "This swap creates a difference of " + fm(diff) + "." : null, diff: diff });
+    }
+    if (opts.length < 4) return null;
+    return { kind: "choice", q: "The trial balance is out by " + fm(target) + ". Which single transposition error could explain it?", opts: opts,
+      hints: ["A transposition swaps two neighbouring digits on one side only.", "Work out the difference each option creates.", "Difference = |original − posted|. All transposition differences are divisible by 9."],
+      x: opts[0].text + " gives " + fm(target) + ". Every transposition difference is divisible by 9, so that test alone can't pick between them; you need the actual figure." };
+  } });
+N({ id: "n3-reversal", set: "calc", subj: "FA", t: 3, d: 2, src: "N1D3", title: "Correcting a complete reversal",
+  gen: function (r) {
+    var X = ri(r, 3, 95) * 50; var T = pick(r, [
+      { s: "A payment of " + fm(X) + " to a supplier was recorded as Dr Cash / Cr Accounts payable.", dr: "Accounts payable", cr: "Cash" },
+      { s: "A receipt of " + fm(X) + " from a customer was recorded as Dr Accounts receivable / Cr Cash.", dr: "Cash", cr: "Accounts receivable" },
+      { s: "Rent of " + fm(X) + " paid in cash was recorded as Dr Cash / Cr Rent expense.", dr: "Rent expense", cr: "Cash" },
+      { s: "A cash sale of " + fm(X) + " was recorded as Dr Service revenue / Cr Cash.", dr: "Cash", cr: "Service revenue" }]);
+    var two = fn(2 * X), one = fn(X);
+    return { kind: "choice", q: T.s + " What is the correcting entry?", opts: [
+      { text: "Dr " + T.dr + " " + two + " / Cr " + T.cr + " " + two, why: null },
+      { text: "Dr " + T.dr + " " + one + " / Cr " + T.cr + " " + one, why: "Only cancels the wrong entry. The transaction is then unrecorded." },
+      { text: "Dr " + T.cr + " " + two + " / Cr " + T.dr + " " + two, why: "This doubles the error instead of fixing it." },
+      { text: "Dr " + T.dr + " " + two + " / Cr Suspense " + two, why: "A reversal leaves the TB balanced, so suspense isn't involved." }],
+      hints: ["A complete reversal has the right accounts and amount, but the sides swapped.", "Step 1: undo what was recorded. Step 2: record what should have been.", "Correction = 2 × the amount, on the correct sides."],
+      x: "Cancel the wrong entry (" + fm(X) + ") and record the right one (" + fm(X) + "): Dr " + T.dr + " / Cr " + T.cr + " <b>" + fm(2 * X) + "</b>." };
+  } });
+N({ id: "n3-origentry", set: "calc", subj: "FA", t: 3, d: 2, src: "N1D3", title: "Correcting an error of original entry",
+  gen: function (r) {
+    var a = ri(r, 12, 98) * 10 * pick(r, [1, 10]); var s = String(a); if (s.length < 3) return null;
+    var b = r() < 0.5 ? parseInt(s.slice(0, -2) + s.charAt(s.length - 1) + s.charAt(s.length - 2), 10) : a + pick(r, [-1, 1]) * ri(r, 1, 9) * (a >= 1000 ? 100 : 10);
+    if (b === a || b <= 0) return null;
+    var T = pick(r, [{ n: "A cash sale", dr: "Cash", cr: "Service revenue" }, { n: "A payment to a supplier", dr: "Accounts payable", cr: "Cash" }, { n: "Rent paid in cash", dr: "Rent expense", cr: "Cash" }, { n: "A credit sale", dr: "Accounts receivable", cr: "Service revenue" }]);
+    var d = Math.abs(a - b), under = b < a; var drA = under ? T.dr : T.cr, crA = under ? T.cr : T.dr;
+    return { kind: "choice", q: T.n + " of " + fm(a) + " was recorded as " + fm(b) + " on both sides (Dr " + T.dr + " / Cr " + T.cr + "). What is the correcting entry?", opts: [
+      { text: "Dr " + drA + " " + fn(d) + " / Cr " + crA + " " + fn(d), why: null },
+      { text: "Dr " + crA + " " + fn(d) + " / Cr " + drA + " " + fn(d), why: "Wrong direction. Was the original " + (under ? "under" : "over") + "stated?" },
+      { text: "Dr " + T.dr + " " + fn(a) + " / Cr " + T.cr + " " + fn(a), why: "Records the full amount again instead of the difference." },
+      { text: "Dr " + drA + " " + fn(d) + " / Cr Suspense " + fn(d), why: "Both sides used the same wrong amount, so the TB balanced and suspense isn't involved." }],
+      hints: ["The same wrong amount went to both sides, so the TB balances.", "Compare what was recorded with what should have been. Was each account " + "under- or overstated?", "Correction = |right − recorded| on the sides that fix it."],
+      x: "Recorded " + fm(b) + ", should be " + fm(a) + ": each account is " + (under ? "under" : "over") + "stated by " + fm(d) + ". Correction: <b>Dr " + drA + " / Cr " + crA + " " + fm(d) + "</b>." };
+  } });
+N({ id: "n3-suspense", set: "calc", subj: "FA", t: 3, d: 3, src: "N1D3", title: "Suspense balance from a list of errors",
+  gen: function (r) {
+    var A = ri(r, 3, 30) * 50, B = ri(r, 8, 60) * 10, extra = ri(r, 1, 9) * 90, D = ri(r, 4, 40) * 25;
+    var C = B + extra; // credit of B posted as C
+    var net = A + (C - B) - D; // credits minus debits (positive = credits exceed, suspense Dr)
+    if (Math.abs(net) < 50) return null;
+    var side = net > 0 ? "Dr" : "Cr", amt = Math.abs(net), other = side === "Dr" ? "Cr" : "Dr";
+    var naive = A + (C - B) + D, alt = Math.abs(A - (C - B) - D);
+    if (alt === amt || alt === naive || alt < 10 || naive === amt) return null;
+    return { kind: "choice", q: "The trial balance didn't balance and the difference was put into a suspense account. These three errors were later found and explain the whole difference:<ol class=\"ql\"><li>A " + fm(A) + " debit to Wages expense was never posted (the credit to Cash was).</li><li>A " + fm(B) + " credit to Accounts payable was posted as " + fm(C) + " (the debit side was correct).</li><li>A " + fm(D) + " debit to Electricity expense was posted twice.</li></ol>What was the suspense balance before the corrections?",
+      opts: [{ text: fm(amt) + " " + side, why: null }, { text: fm(amt) + " " + other, why: "Right amount, wrong side. Which column was short?" }, { text: fm(naive) + " " + side, why: "Added all three errors. The double-posted debit pushes the other way." }, { text: fm(alt) + " " + side, why: "Got the direction of error 2 wrong: an overstated credit makes credits too high." }],
+      steps: null,
+      hints: ["Work out, for each error, whether debits or credits ended up too high or too low.", "Error 1: debits short. Error 2: credits too high by the excess. Error 3: debits too high. Net them.", "Suspense goes on whichever side was short, for the net amount."],
+      x: "Debits short by " + fm(A) + " (1) and over by " + fm(D) + " (3); credits over by " + fm(C - B) + " (2). Credits exceed debits by " + fm(A) + " + " + fm(C - B) + " − " + fm(D) + " = " + fm(net) + "." + (net > 0 ? " Debits were short, so suspense had a <b>" + fm(amt) + " debit</b> balance." : " Credits were short, so suspense had a <b>" + fm(amt) + " credit</b> balance.") };
+  } });
+N({ id: "n3-tbtotal", set: "calc", subj: "FA", t: 3, d: 2, src: "N1D3", title: "Total of the debit column",
+  gen: function (r) {
+    var ac = [["Cash", ri(r, 10, 60) * 100, "Dr"], ["Accounts receivable", ri(r, 10, 50) * 100, "Dr"], ["Prepaid insurance", ri(r, 5, 25) * 100, "Dr"], ["Motor vehicle", ri(r, 20, 45) * 1000, "Dr"], ["Accumulated depreciation", ri(r, 3, 12) * 1000, "Cr"], ["Unearned revenue", ri(r, 5, 30) * 100, "Cr"], ["Dividends", ri(r, 5, 30) * 100, "Dr"], ["Service revenue", ri(r, 30, 90) * 500, "Cr"], ["Wages expense", ri(r, 15, 50) * 500, "Dr"]];
+    var dr = 0; ac.forEach(function (a) { if (a[2] === "Dr") dr += a[1]; });
+    var get = function (n) { return ac.filter(function (a) { return a[0] === n; })[0][1]; };
+    var rows = shuffleR(r, ac).map(function (a) { return [a[0], fm(a[1])]; });
+    return { kind: "num", q: "These are the ledger balances of a service company. What is the total of the DEBIT column of its trial balance?" + tbl(["Account", "Balance"], rows),
+      ans: dr, traps: [{ v: dr + get("Accumulated depreciation"), why: "Put accumulated depreciation on the debit side. It's a contra-asset with a credit balance." }, { v: dr - get("Dividends"), why: "Put dividends on the credit side. Dividends have a debit balance (DEAD)." }, { v: dr + get("Unearned revenue"), why: "Put unearned revenue on the debit side. It's a liability." }],
+      hints: ["Use DEAD CLIC to give each account its normal side.", "Debit: assets, expenses, dividends. Watch the contra-asset and the liability that sound like assets.", "Sum every Dr balance."],
+      x: "Debit balances: Cash, AR, Prepaid insurance, Motor vehicle, Dividends, Wages expense = <b>" + fm(dr) + "</b>. Credit: Accumulated depreciation, Unearned revenue, Service revenue." };
+  } });
+N({ id: "n3-gstrev", set: "calc", subj: "FA", t: 3, d: 1, src: "N1D4", scope: "CAF306", title: "Revenue from a GST-inclusive receipt",
+  gen: function (r) {
+    var k = ri(r, 12, 900) * 10, P = k * 11;
+    return { kind: "num", q: "A client is invoiced " + fm(P) + " including GST for cleaning services. How much service revenue is recorded?", ans: k * 10,
+      traps: [{ v: P, why: "Recorded the GST-inclusive amount. GST is a liability, not revenue." }, { v: Math.round(P * 1.1), why: "Added GST on top. The invoice already includes GST, so take it out (÷ 11), don't add 10%." }, { v: k, why: "That's the GST (1/11), not the revenue." }],
+      hints: ["Revenue excludes GST; the GST goes to GST payable.", "GST in an inclusive price is 1/11 of it.", "Revenue = price × 10/11 (or ÷ 1.1)"],
+      x: "GST = " + fm(P) + " ÷ 11 = " + fm(k) + ". Revenue = " + fm(P) + " − " + fm(k) + " = <b>" + fm(k * 10) + "</b>. Entry: Dr AR " + fn(P) + " / Cr Service revenue " + fn(k * 10) + " / Cr GST payable " + fn(k) + "." };
+  } });
+N({ id: "n3-bas", set: "calc", subj: "FA", t: 3, d: 3, src: "N1D4", scope: "CAF306", title: "Net GST for the BAS",
+  gen: function (r) {
+    var S1 = ri(r, 20, 120) * 110, S2 = ri(r, 5, 40) * 110, P1 = ri(r, 5, 40) * 110, P2 = ri(r, 1, 9) * 110, W = ri(r, 20, 60) * 110, F = ri(r, 2, 9) * 11, E = ri(r, 5, 30) * 110;
+    var ans = (S1 + S2) / 11 - (P1 + P2) / 11;
+    return { kind: "num", q: "A business's transactions for the quarter (amounts include GST where it applies):<ul class=\"ql\"><li>Taxable sales " + fm(S1) + "</li><li>Taxable sales " + fm(S2) + "</li><li>Goods exported " + fm(E) + "</li><li>Supplies purchased " + fm(P1) + "</li><li>Fuel " + fm(P2) + "</li><li>Wages " + fm(W) + "</li><li>Bank fees " + fm(F) + "</li></ul>What is the net GST payable?",
+      ans: ans, cents: true, traps: [{ v: Math.round(((S1 + S2) - (P1 + P2)) * 0.1 * 100) / 100, why: "Took 10% of GST-inclusive amounts. Use 1/11." }, { v: ans - W / 11, why: "Claimed a GST credit on wages. Wages carry no GST." }, { v: ans + E / 11, why: "Charged GST on the export. Exports are GST-free." }],
+      steps: [{ label: "GST collected (1A)", v: (S1 + S2) / 11 }, { label: "GST credits (1B)", v: (P1 + P2) / 11 }],
+      hints: ["Only taxable supplies carry GST. Exports are GST-free; wages have none; bank fees are input-taxed.", "GST collected = taxable sales ÷ 11. GST credits = taxable purchases ÷ 11.", "Net GST = 1A − 1B"],
+      x: "1A = (" + fm(S1) + " + " + fm(S2) + ") ÷ 11 = " + fm((S1 + S2) / 11, true) + ". 1B = (" + fm(P1) + " + " + fm(P2) + ") ÷ 11 = " + fm((P1 + P2) / 11, true) + ". Net = <b>" + fm(ans, true) + "</b>. Exports (GST-free), wages (no GST) and bank fees (input-taxed) are left out." };
+  } });
+
+// ---------- EXCEL PRACTICE ----------
+N({ id: "x-sumdiff", set: "excel", subj: "FA", t: 3, d: 1, src: "BX", title: "Trial balance check formula",
+  gen: function (r) {
+    var names = ["Cash", "Accounts receivable", "Accounts payable", "Share capital", "Service revenue", "Wages expense"], rows = [], dr = 0, cr = 0;
+    names.forEach(function (n, i) { var v = ri(r, 5, 80) * 100; var isDr = [0, 1, 5].indexOf(i) > -1; rows.push([n, isDr ? v : "", isDr ? "" : v]); if (isDr) dr += v; else cr += v; });
+    if (dr === cr) return null;
+    return { kind: "num", q: xl(["Account", "Debit", "Credit"], rows) + "What does <code>=SUM(B2:B7)-SUM(C2:C7)</code> return?", ans: dr - cr, allowNeg: true,
+      traps: [{ v: cr - dr, why: "Subtracted the wrong way round. B minus C." }, { v: dr + cr, why: "Added the columns." }, { v: dr, why: "Returned only the debit total." }],
+      hints: ["The formula subtracts total credits from total debits. A balanced TB returns 0.", "Add column B, add column C.", "Result = ΣB − ΣC (can be negative)"],
+      x: "Debits " + fm(dr) + " − credits " + fm(cr) + " = <b>" + fm(dr - cr) + "</b>. A non-zero result means the TB doesn't balance." };
+  } });
+N({ id: "x-sumif", set: "excel", subj: "FA", t: 2, d: 2, src: "BX", title: "SUMIF on a ledger export",
+  gen: function (r) {
+    var acc = ["Cash", "Rent expense", "Cash", "Service revenue", "Cash", "Wages expense", "Cash"], rows = [], cash = 0, all = 0, n = 0;
+    shuffleR(r, acc).forEach(function (a) { var v = ri(r, 2, 60) * 50; rows.push([a, v]); all += v; if (a === "Cash") { cash += v; n++; } });
+    return { kind: "num", q: xl(["Account", "Amount"], rows) + "What does <code>=SUMIF(A2:A8,\"Cash\",B2:B8)</code> return?", ans: cash,
+      traps: [{ v: all, why: "Summed every row. SUMIF only adds rows where column A says Cash." }, { v: all - cash, why: "Summed the rows that are NOT Cash." }, { v: Math.round(cash / n), why: "Averaged the Cash rows (that's AVERAGEIF)." }],
+      hints: ["SUMIF(range, criteria, sum_range) adds the sum_range values where range matches criteria.", "Find each row with Cash in column A and add its column B amount.", "Result = Σ B where A = \"Cash\""],
+      x: "Cash rows add to <b>" + fm(cash) + "</b>." };
+  } });
+function XS(id, t, d, q, o, x, h) { BANK.push({ id: id, set: "excel", subj: "FA", t: t, d: d, src: "BX", q: q, o: o, x: x, h: h ? [h] : [] }); }
+XS("x-gstformula", 3, 1, "Cell B2 holds a GST-inclusive price. Which formula returns the GST component?", ["=B2/11", "=B2*10%", "=B2/1.1", "=B2*1.1-B2"],
+  "=B2/11 gives 1/11 of the inclusive price. =B2*10% and =B2*1.1-B2 both give 10% of the inclusive price, which overstates GST. =B2/1.1 gives the GST-exclusive amount, not the GST.");
+XS("x-running", 3, 2, "A running-balance ledger for Accounts payable has Debit in B, Credit in C and Balance in D. D2 is the opening balance. Which formula goes in D3?", ["=D2-B3+C3", "=D2+B3-C3", "=B3-C3", "=SUM(B3:C3)"],
+  "Accounts payable is a liability, so credits increase it and debits decrease it: =D2-B3+C3. =D2+B3-C3 is the asset version. The other two ignore the previous balance.", "Which side increases a liability?");
+XS("x-mod9", 3, 2, "A TB check cell has =MOD(ABS(B20-C20),9) and it returns 0 (the totals differ). What does that suggest?", ["The gap could come from a transposition error", "The trial balance totals are fully in balance", "A balance has been listed on the wrong side", "One entry has been posted to the ledger twice"],
+  "A difference divisible by 9 is consistent with a transposition (swapped digits). It's a clue, not proof. The question says the totals differ, so they aren't balanced. A wrong-side balance gives a difference of double the amount.");
+XS("x-codes", 3, 3, "Account codes are in A2 (e.g. 2500). Which formula returns \"Liability\" for codes 2000 to 2999 and blank otherwise?", ["=IF(AND(A2>=2000,A2<3000),\"Liability\",\"\")", "=IF(OR(A2>=2000,A2<3000),\"Liability\",\"\")", "=IF(AND(A2>2000,A2<=3000),\"Liability\",\"\")", "=IF(A2>=2000,\"Liability\",\"\")"],
+  "AND with >=2000 and <3000 captures exactly 2000–2999. OR is true for every code. >2000 and <=3000 drops 2000 and wrongly includes 3000 (equity). With no upper bound, equity, revenue and expense codes also return Liability.", "Check both boundaries: is 2000 in? Is 3000 out?");
+XS("x-cashclose", 2, 1, "Column B holds July's cash movements, receipts positive and payments negative, in B2:B30. B1 holds the opening balance. Which formula gives closing cash?", ["=B1+SUM(B2:B30)", "=B1-SUM(B2:B30)", "=SUM(B2:B30)", "=B1+SUMIF(B2:B30,\">0\")"],
+  "Payments are already negative, so add the whole range to the opening balance. Subtracting flips every sign. Leaving out B1 ignores the opening balance. SUMIF \">0\" adds only the receipts.");
+N({ id: "x-signed", set: "excel", subj: "FA", t: 3, d: 2, src: "BX", title: "Signed ledger export",
+  gen: function (r) {
+    var rows = [], s = 0, pos = 0; for (var i = 0; i < 6; i++) { var v = ri(r, 2, 90) * 50 * (r() < 0.5 ? -1 : 1); rows.push(["Line " + (i + 1), v]); s += v; if (v > 0) pos += v; }
+    if (s === 0) return null; var neg = pos - s;
+    return { kind: "num", q: "A ledger export shows debits as positive and credits as negative." + xl(["Line", "Amount"], rows) + "What does <code>=SUM(B2:B7)</code> return?", ans: s, allowNeg: true,
+      traps: [{ v: -s, why: "Flipped the sign. Add the numbers as they are." }, { v: pos, why: "Added only the debits (positive amounts)." }, { v: pos + neg, why: "Added the absolute values, treating credits as positive." }],
+      hints: ["SUM adds the values as signed numbers.", "Total the positives, total the negatives, then net them.", "Result = Σ debits − Σ credits"],
+      x: "Debits " + fm(pos) + ", credits " + fm(neg) + ". Net = <b>" + fm(s) + "</b>. " + (s > 0 ? "Debits exceed credits." : "Credits exceed debits.") };
+  } });
+// shared by app and test
+function validInst(g, inst) {
+  if (!inst) return false;
+  if (inst.kind === "num") {
+    var vals = [inst.ans].concat(inst.traps.map(function (t) { return t.v; }));
+    if (inst.traps.length !== 3) return false;
+    for (var i = 0; i < vals.length; i++) { if (!isFinite(vals[i])) return false; if (!inst.allowNeg && vals[i] <= 0) return false; if (inst.allowNeg && vals[i] === 0) return false; }
+    for (var i = 0; i < vals.length; i++) for (var j = i + 1; j < vals.length; j++) { var gap = Math.abs(vals[i] - vals[j]); if (gap < Math.max(1, 0.03 * Math.max(Math.abs(vals[i]), Math.abs(vals[j])))) return false; }
+    return true;
+  }
+  if (inst.kind === "choice") { if (inst.opts.length !== 4) return false; var seen = {}; for (var k = 0; k < 4; k++) { if (seen[inst.opts[k].text]) return false; seen[inst.opts[k].text] = 1; } return true; }
+  return false;
+}
+function makeInst(g, seed) { for (var i = 0; i < 80; i++) { var inst = null; try { inst = g.gen(rngFrom(seed + i * 7919)); } catch (e) { inst = null; } if (validInst(g, inst)) { inst.seed = seed + i * 7919; return inst; } } return null; }
+// ===== APP =====
+var APP_VERSION = "1.0";
+var SCHEMA = 1;
+var STORE_KEY = "caRevision";
+var BANK_TARGET = 300, BANK_TARGET_DATE = "3 Jan";
+var SETS = {
+  course: { name: "Course cards", blurb: "Recall straight from your notes", modes: ["flash", "typed"] },
+  concept: { name: "Concept check", blurb: "Independently written questions with real traps", modes: ["mcq", "flash"] },
+  calc: { name: "Calculations", blurb: "New numbers every session, traps computed", modes: ["typed", "mcq", "flash"] },
+  excel: { name: "Excel practice", blurb: "Formulas on ledger and TB data", modes: ["mcq", "typed"] },
+  glossary: { name: "Glossary", blurb: "Terms, definitions and plain English", modes: ["flash", "mcq", "typed"] },
+  saved: { name: "Saved", blurb: "Items you starred, ready to copy for Claude", modes: ["mcq", "typed", "flash"] }
+};
+var MODE_NAMES = { flash: "Flashcards", mcq: "Multiple choice", typed: "Typed" };
+var SUBJECTS = {
+  FA: { code: "CAF301", name: "Financial Accounting", status: "December", topics: ["Introduction to accounting", "The accounting equation", "Debits and credits for a service business", "Trading businesses and inventory", "Balance day adjustments", "Financial statements", "Closing and reversing entries", "Accounting for partnerships", "Accounting for companies"] },
+  FR: { code: "CAF302", name: "Financial Reporting", status: "January", topics: ["Introduction", "Inventories", "Property, plant and equipment", "Intangible assets", "Impairment of assets", "Revenue", "Foreign currency", "Leases (lessees)", "Provisions", "Income taxes", "Other key standards", "Presentation and disclosure", "Business combinations", "Consolidation"] }
+};
+var SRC = { N1D1: "Notes W1 · Day 1", N1D2: "Notes W1 · Day 2", N1D3: "Notes W1 · Day 3", N1D4: "Notes W1 · Day 4", N1D5: "Notes W1 · Day 5", N1: "Notes W1", CF: "Conceptual Framework", HB: "Hoggett ch 1–3", BX: "Beyond the notes" };
+var DIFF = ["All", "Core", "Applied", "Stretch"];
+var DAY = 86400000;
+
+// ---------- items ----------
+var ITEMS = BANK.concat(GENS); var BYID = {}; ITEMS.forEach(function (it) { BYID[it.id] = it; });
+function isGen(it) { return !!it.gen; }
+function topicKey(it) { return it.subj + "-" + it.t; }
+
+// ---------- storage ----------
+function freshState() { return { v: SCHEMA, created: Date.now(), items: {}, topics: {}, days: {}, saved: {}, edits: {}, history: [], settings: {} }; }
+var RENAMES = {}; // old id -> new id, applied once by migrate()
+function migrate(s) {
+  if (!s || typeof s !== "object") return freshState();
+  var f = freshState(); for (var k in f) if (!(k in s)) s[k] = f[k];
+  if (!s.v) s.v = 1;
+  // future: if (s.v < 2) { ...; s.v = 2; }
+  Object.keys(RENAMES).forEach(function (o) { ["items", "saved", "edits"].forEach(function (b) { if (s[b][o] && !s[b][RENAMES[o]]) { s[b][RENAMES[o]] = s[b][o]; delete s[b][o]; } }); });
+  return s;
+}
+function load() { try { var raw = localStorage.getItem(STORE_KEY); if (raw) return migrate(JSON.parse(raw)); } catch (e) { } return freshState(); }
+var S = load(); var storageOK = true;
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; } }
+
+// ---------- helpers ----------
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function nl(s) { return esc(s).replace(/\n/g, "<br>"); }
+function strip(h) { var d = document.createElement("div"); d.innerHTML = String(h).replace(/<\/(li|tr|p|div|blockquote)>|<blockquote>/g, "\n").replace(/<br>/g, "\n").replace(/<\/t[dh]>/g, " | "); return (d.textContent || "").replace(/\n{2,}/g, "\n").trim(); }
+function dkey(t) { var d = new Date(t || Date.now()); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function rand() { return Math.floor(Math.random() * 1e9); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pct(c, n) { return n ? Math.round(100 * c / n) : 0; }
+function secs(ms) { var s = Math.round(ms / 1000); return s < 60 ? s + "s" : Math.floor(s / 60) + "m " + ("0" + (s % 60)).slice(-2) + "s"; }
+function $(sel) { return document.querySelector(sel); }
+function edited(it) { var e = S.edits[it.id]; if (!e) return it; var c = {}; for (var k in it) c[k] = it[k]; for (var k2 in e) if (k2 !== "at") c[k2] = e[k2]; c._edited = true; return c; }
+function topicName(subj, t) { return "T" + t + " " + SUBJECTS[subj].topics[t - 1]; }
+
+// ---------- spaced repetition (SM-2 style) ----------
+function rec(id) { return S.items[id] || (S.items[id] = { n: 0, c: 0, ef: 2.5, reps: 0, iv: 0, due: 0, last: 0, lapses: 0 }); }
+function grade(it, g, ms, correct) {
+  var r = rec(it.id), now = Date.now();
+  r.n++; if (correct) r.c++; r.last = now;
+  if (g === 0) { r.reps = 0; r.lapses++; r.iv = 0; r.ef = Math.max(1.3, r.ef - 0.2); r.due = now + 10 * 60000; }
+  else {
+    r.reps++; r.ef = Math.max(1.3, r.ef + (g === 1 ? -0.15 : g === 3 ? 0.15 : 0));
+    r.iv = r.reps === 1 ? (g === 3 ? 3 : 1) : r.reps === 2 ? (g === 1 ? 2 : 4) : Math.round(r.iv * r.ef * (g === 1 ? 0.8 : g === 3 ? 1.3 : 1));
+    r.due = now + r.iv * DAY;
+  }
+  var tk = topicKey(it), ts = S.topics[tk] || (S.topics[tk] = { n: 0, c: 0, ms: 0 });
+  ts.n++; if (correct) ts.c++; ts.ms += Math.min(ms, 5 * 60000);
+  var dk = dkey(); S.days[dk] = (S.days[dk] || 0) + 1;
+  save();
+}
+function isDue(id) { var r = S.items[id]; return r && r.n > 0 && r.due <= Date.now(); }
+function dueItems() { return ITEMS.filter(function (it) { return isDue(it.id); }); }
+function streak() { var n = 0, t = Date.now(); if (!S.days[dkey(t)]) t -= DAY; while (S.days[dkey(t)]) { n++; t -= DAY; } return n; }
+
+// ---------- building questions ----------
+function supports(it, inst, mode) {
+  if (it.set === "course") return mode === "flash" || mode === "typed";
+  if (it.set === "glossary") return true;
+  if (isGen(it)) return inst.kind === "num" ? true : mode !== "typed";
+  return mode === "mcq" || mode === "flash"; // static MCQ items
+}
+function bestMode(it, inst) { if (it.set === "course") return "flash"; if (it.set === "glossary") return "mcq"; if (isGen(it) && inst.kind === "num") return "typed"; return "mcq"; }
+function buildQ(item, mode, seed) {
+  var it = edited(item), inst = null, Q = { item: item, id: item.id, src: SRC[it.src] || it.src, scope: it.scope || null, hints: [], steps: null, explain: "", opts: null };
+  if (isGen(it)) { inst = makeInst(it, seed == null ? rand() : seed); if (!inst) return null; Q.inst = inst; }
+  if (mode === "best" || !supports(it, inst, mode)) mode = mode === "best" ? bestMode(it, inst) : (supports(it, inst, "mcq") ? "mcq" : bestMode(it, inst));
+  Q.mode = mode;
+  if (inst) {
+    Q.title = it.title; Q.prompt = inst.q; Q.hints = inst.hints || []; Q.explain = inst.x;
+    if (inst.kind === "num") {
+      Q.ansNum = inst.ans; Q.cents = !!inst.cents; Q.ansText = fm(inst.ans, inst.cents); Q.steps = inst.steps || null;
+      Q.opts = shuffle([{ text: fm(inst.ans, inst.cents), ok: true }].concat(inst.traps.map(function (t) { return { text: fm(t.v, inst.cents), ok: false, why: t.why }; })));
+    } else { Q.ansText = inst.opts[0].text; Q.opts = shuffle(inst.opts.map(function (o, i) { return { text: o.text, ok: i === 0, why: o.why }; })); }
+  } else if (it.set === "glossary") {
+    var same = ITEMS.filter(function (g) { return g.set === "glossary" && g.id !== it.id; }).map(edited);
+    var dir = (seed == null ? Math.random() : (seed % 2)) < 0.5 ? "def2term" : "term2def";
+    if (mode === "typed") dir = "def2term";
+    Q.dir = dir; Q.term = it.term; Q.alias = it.alias || []; Q.def = it.def; Q.plain = it.plain;
+    if (mode === "flash") { Q.prompt = "<div class=\"term\">" + esc(it.term) + "</div>"; Q.back = "<p>" + esc(it.def) + "</p><p class=\"plain\"><span>Plain English</span> " + esc(it.plain) + "</p>"; Q.ansText = it.def; }
+    else if (dir === "def2term") {
+      Q.prompt = "Which term matches this definition?<blockquote>" + esc(it.def) + "</blockquote>"; Q.ansText = it.term;
+      if (mode === "mcq") { var pool = shuffle(same.filter(function (g) { return g.t === it.t; })).concat(shuffle(same)); var ds = []; pool.forEach(function (g) { if (ds.length < 3 && ds.indexOf(g.term) < 0) ds.push(g.term); }); Q.opts = shuffle([{ text: it.term, ok: true }].concat(ds.map(function (d) { var g = same.filter(function (x) { return x.term === d; })[0]; return { text: d, ok: false, why: "That term means: " + g.def }; }))); }
+    } else {
+      Q.prompt = "What does <b>" + esc(it.term) + "</b> mean?"; Q.ansText = it.def;
+      var L = it.def.length; var cands = same.slice().sort(function (a, b) { return Math.abs(a.def.length - L) - Math.abs(b.def.length - L); }).slice(0, 8); cands = shuffle(cands).slice(0, 3);
+      Q.opts = shuffle([{ text: it.def, ok: true }].concat(cands.map(function (g) { return { text: g.def, ok: false, why: "That's the definition of " + g.term + "." }; })));
+    }
+    Q.explain = "<b>" + esc(it.term) + "</b>: " + esc(it.def) + "<br><span class=\"plain\"><span>Plain English</span> " + esc(it.plain) + "</span>";
+  } else if (it.set === "course") {
+    Q.prompt = nl(it.q); Q.back = nl(it.a); Q.ansText = it.a; Q.explain = nl(it.a);
+  } else {
+    Q.prompt = nl(it.q); Q.ansText = it.o[0]; Q.explain = nl(it.x); Q.hints = it.h || [];
+    Q.opts = shuffle(it.o.map(function (o, i) { return { text: o, ok: i === 0 }; }));
+    Q.back = "<p class=\"ans\">" + esc(it.o[0]) + "</p><p>" + nl(it.x) + "</p>";
+  }
+  if (!Q.back) Q.back = "<p class=\"ans\">" + esc(Q.ansText) + "</p><div class=\"xp\">" + Q.explain + "</div>";
+  return Q;
+}
+
+// ---------- sessions ----------
+var view = "home", setup = null, sess = null, ui = {};
+function poolFor(cfg) {
+  var p = ITEMS.filter(function (it) {
+    if (it.subj !== cfg.subj) return false;
+    if (cfg.topics.indexOf(it.t) < 0) return false;
+    if (cfg.diff && it.d !== cfg.diff) return false;
+    if (cfg.set === "saved") return !!S.saved[it.id];
+    if (it.set === cfg.set) return true;
+    if (cfg.set === "concept" && cfg.mixCalc && it.set === "calc") return true;
+    if (cfg.set === "concept" && cfg.mixGloss && it.set === "glossary") return true;
+    return false;
+  });
+  return p;
+}
+function orderPool(p) {
+  var now = Date.now(), due = [], fresh = [], rest = [];
+  p.forEach(function (it) { var r = S.items[it.id]; if (!r || !r.n) fresh.push(it); else if (r.due <= now) due.push(it); else rest.push(it); });
+  due.sort(function (a, b) { return S.items[a.id].due - S.items[b.id].due; });
+  rest.sort(function (a, b) { return S.items[a.id].due - S.items[b.id].due; });
+  return due.concat(shuffle(fresh), rest);
+}
+function startSession(kind, items, mode, label, opts) {
+  opts = opts || {};
+  var qs = []; items.forEach(function (it) { var q = buildQ(it, mode, null); if (q) qs.push(q); });
+  if (!qs.length) { toast("No questions match those settings."); return; }
+  sess = { kind: kind, label: label, qs: qs, idx: 0, res: [], t0: Date.now(), exam: !!opts.exam, deadline: opts.exam ? Date.now() + opts.minutes * 60000 : 0, answers: {} };
+  ui = {}; view = "q"; render(); window.scrollTo(0, 0);
+}
+function startPractice() {
+  var cfg = setup; S.settings.last = cfg; save();
+  var p = orderPool(poolFor(cfg)); var n = cfg.len === 0 ? p.length : cfg.len;
+  if (cfg.set === "concept" && (cfg.mixCalc || cfg.mixGloss)) { // mixed-in items capped at about a third of the session
+    var core = p.filter(function (it) { return it.set === "concept"; }), mix = p.filter(function (it) { return it.set !== "concept"; });
+    var nm = Math.min(mix.length, Math.max(1, Math.round(n * 0.33))); p = core.slice(0, Math.max(0, n - nm)).concat(mix.slice(0, nm), core.slice(n - nm), mix.slice(nm));
+  }
+  var list = p.slice(0, n);
+  // generated questions can repeat with new numbers to fill a long session
+  var gens = p.filter(isGen); var i = 0; while (list.length < n && gens.length && cfg.len !== 0) { list.push(gens[i % gens.length]); i++; }
+  startSession("practice", shuffle(list), cfg.mode, SETS[cfg.set].name + " · " + cfg.subj);
+}
+function weakestTopic() {
+  var best = null;
+  Object.keys(S.topics).forEach(function (k) { var t = S.topics[k]; if (t.n >= 5) { var a = t.c / t.n; if (!best || a < best.a) best = { k: k, a: a, n: t.n }; } });
+  return best;
+}
+function startDrill() {
+  var w = weakestTopic();
+  if (!w) { toast("Answer at least 5 questions in a topic first, so there's something to measure."); return; }
+  var subj = w.k.split("-")[0], t = +w.k.split("-")[1];
+  var p = ITEMS.filter(function (it) { return it.subj === subj && it.t === t && it.set !== "course"; });
+  p.sort(function (a, b) { var ra = S.items[a.id] || { lapses: 0, ef: 2.5, n: 0 }, rb = S.items[b.id] || { lapses: 0, ef: 2.5, n: 0 }; return (rb.lapses - ra.lapses) || (ra.ef - rb.ef) || (ra.n - rb.n); });
+  startSession("drill", shuffle(p.slice(0, 12)), "best", "Weak-topic drill · " + topicName(subj, t) + " (" + Math.round(w.a * 100) + "%)");
+}
+function startDue() { var d = dueItems(); if (!d.length) { toast("Nothing is due. New cards become due as you study."); return; } startSession("due", shuffle(d).slice(0, 15), "best", "Due for review"); }
+function startExam(cfg) {
+  var p = ITEMS.filter(function (it) { return it.subj === cfg.subj && cfg.topics.indexOf(it.t) > -1 && it.set !== "course" && !it.scope && !(it.set === "glossary"); });
+  var gl = ITEMS.filter(function (it) { return it.subj === cfg.subj && cfg.topics.indexOf(it.t) > -1 && it.set === "glossary"; });
+  var list = shuffle(p).slice(0, cfg.count); var gens = p.filter(isGen), i = 0;
+  while (list.length < cfg.count && gens.length) list.push(gens[i++ % gens.length]);
+  list = list.concat(shuffle(gl).slice(0, Math.max(0, Math.round(cfg.count * 0.1))));
+  list = shuffle(list).slice(0, cfg.count);
+  startSession("exam", list, "mcq", "Timed practice exam · " + cfg.subj, { exam: true, minutes: Math.round(cfg.count * cfg.mpq) });
+}
+
+// ---------- answering ----------
+function curQ() { return sess.qs[sess.idx]; }
+function finishQ(correct, given, g) {
+  var Q = curQ(), ms = Date.now() - (ui.qt0 || Date.now());
+  if (ui.hint > 0 && correct && g > 1) g = 1;
+  grade(Q.item, g, ms, correct);
+  sess.res[sess.idx] = { Q: Q, ok: correct, given: given, g: g, ms: ms, hints: ui.hint || 0, steps: ui.stepRes || null, why: correct ? null : (ui.pick != null && Q.opts ? Q.opts[ui.pick].why : ui.trapWhy) || null };
+  ui.done = true; ui.ok = correct; ui.given = given; render();
+}
+function parseNum(s) { if (s == null) return NaN; s = String(s).trim().replace(/[−–]/g, "-").replace(/[$,\s]/g, ""); var neg = /^\(.*\)$/.test(s); s = s.replace(/[()]/g, ""); if (/dr$/i.test(s) || /cr$/i.test(s)) s = s.slice(0, -2); var v = parseFloat(s); return neg ? -v : v; }
+function numOK(v, ans, cents) { return Math.abs(v - ans) <= (cents ? 0.011 : 0.5); }
+function normTerm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+function nextQ() {
+  if (sess.idx < sess.qs.length - 1) { sess.idx++; ui = {}; render(); window.scrollTo(0, 0); }
+  else endSession();
+}
+function endSession() {
+  stopTimer();
+  var res = sess.res.filter(Boolean), c = res.filter(function (r) { return r.ok; }).length;
+  S.history.unshift({ at: Date.now(), kind: sess.kind, label: sess.label, n: sess.qs.length, c: c, ms: Date.now() - sess.t0 });
+  S.history = S.history.slice(0, 60); save();
+  view = "review"; render(); window.scrollTo(0, 0);
+}
+// exam answers are stored and graded at the end
+function examFinish() {
+  stopTimer();
+  sess.qs.forEach(function (Q, i) {
+    var a = sess.answers[i]; var ok = a != null && Q.opts[a].ok;
+    grade(Q.item, ok ? 2 : 0, (sess.times && sess.times[i]) || 0, ok);
+    sess.res[i] = { Q: Q, ok: ok, given: a == null ? "(not answered)" : Q.opts[a].text, g: ok ? 2 : 0, ms: (sess.times && sess.times[i]) || 0, why: a == null ? null : Q.opts[a].why };
+  });
+  endSession();
+}
+var timerId = null;
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function tick() {
+  if (!sess || !sess.exam) { stopTimer(); return; }
+  var left = sess.deadline - Date.now(), el = $("#clock");
+  if (left <= 0) { toast("Time's up. Marking your answers."); examFinish(); return; }
+  if (el) { el.textContent = secs(left).replace("s", "").replace("m ", ":"); el.className = "clock" + (left < 5 * 60000 ? " low" : ""); }
+}
+
+// ---------- copy for Claude ----------
+function claudeText(r) {
+  var Q = r.Q, it = Q.item, t = topicName(it.subj, it.t);
+  var lines = ["I'm studying CA ANZ Foundations " + SUBJECTS[it.subj].code + " " + SUBJECTS[it.subj].name + ", " + t + ". " + (r.ok === false ? "I got this question wrong" : r.ok === true ? "I got this right but I'm not confident" : "I saved this question") + " and want to understand it properly.", "", "QUESTION", strip(Q.prompt)];
+  if (Q.opts && Q.mode !== "typed") { lines.push(""); Q.opts.forEach(function (o, i) { lines.push(String.fromCharCode(65 + i) + ") " + o.text); }); }
+  if (r.given != null) { lines.push("", "MY ANSWER: " + r.given); }
+  lines.push("CORRECT ANSWER: " + strip(Q.ansText));
+  if (Q.explain) lines.push("", "EXPLANATION GIVEN: " + strip(Q.explain));
+  lines.push("", "Please explain, using Australian standards and terms (AASB, Conceptual Framework): why the correct answer is right, exactly where my reasoning went wrong, and the rule I should remember. Then give me one similar practice question with the answer at the end.");
+  return lines.join("\n");
+}
+function copyText(text) {
+  var done = function () { toast("Copied. Paste it into Claude."); };
+  try { navigator.clipboard.writeText(text).then(done, function () { modalCopy(text); }); } catch (e) { modalCopy(text); }
+}
+function modalCopy(text) { ui.modal = "<h3>Copy this text</h3><p class=\"muted\">Your browser blocked automatic copying. The text is selected; copy it manually.</p><textarea id=\"copybox\" rows=\"12\" readonly>" + esc(text) + "</textarea><div class=\"row\"><button class=\"btn\" data-act=\"closemodal\">Done</button></div>"; render(); var b = $("#copybox"); if (b) { b.focus(); b.select(); } }
+
+// ---------- toast ----------
+var toastT = null;
+function toast(msg) { var t = $("#toast"); if (!t) return; t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+
+// ---------- rendering ----------
+function bankCount(subj) { return ITEMS.filter(function (it) { return it.subj === subj; }).length; }
+function setCount(set, subj) { if (set === "saved") return Object.keys(S.saved).filter(function (id) { return BYID[id] && BYID[id].subj === subj; }).length; return ITEMS.filter(function (it) { return it.set === set && it.subj === subj; }).length; }
+function header() {
+  var st = streak();
+  return "<header class=\"top\"><button class=\"brand\" data-act=\"home\" aria-label=\"Home\"><span class=\"mark\" aria-hidden=\"true\"><i></i><i></i></span><span>CA Revision</span></button><nav><button class=\"tlink\" data-act=\"stats\">Progress</button><span class=\"streak\" title=\"Days in a row with at least one answer\"><b>" + st + "</b> day" + (st === 1 ? "" : "s") + "</span></nav></header>";
+}
+function renderHome() {
+  var today = S.days[dkey()] || 0, due = dueItems().length, w = weakestTopic(), n = bankCount("FA");
+  var h = "<main class=\"wrap\">";
+  h += "<section class=\"today\"><div class=\"kick\">CAF301 Financial Accounting · exam target Fri 15 Jan</div><h1>Pick a set, or clear what's due.</h1>";
+  h += "<div class=\"stats4\"><div><b>" + due + "</b><span>due now</span></div><div><b>" + today + "</b><span>answered today</span></div><div><b>" + streak() + "</b><span>day streak</span></div><div><b>" + n + "</b><span>FA items in bank</span></div></div>";
+  h += "<div class=\"quick\"><button class=\"btn\" data-act=\"due\"" + (due ? "" : " disabled") + ">Review due" + (due ? " (" + due + ")" : "") + "</button><button class=\"btn ghost\" data-act=\"drill\">Weak-topic drill" + (w ? " · T" + w.k.split("-")[1] + " " + Math.round(w.a * 100) + "%" : "") + "</button><button class=\"btn ghost\" data-act=\"examsetup\">Timed practice exam</button></div></section>";
+  h += "<section><h2 class=\"sh\">Question sets</h2><div class=\"sets\">";
+  Object.keys(SETS).forEach(function (k) { var c = setCount(k, "FA"); h += "<button class=\"set\" data-act=\"setup\" data-set=\"" + k + "\"><span class=\"sn\">" + SETS[k].name + "</span><span class=\"sb\">" + SETS[k].blurb + "</span><span class=\"sc\">" + c + (k === "calc" || k === "excel" ? " templates" : k === "saved" ? " saved" : " items") + "</span></button>"; });
+  h += "</div></section>";
+  var p = Math.min(100, pct(n, BANK_TARGET));
+  h += "<section class=\"bankbar\"><div class=\"bl\"><span>FA bank: <b>" + n + "</b> of " + BANK_TARGET + " target by " + BANK_TARGET_DATE + "</span><span class=\"muted\">Topics 1–3 loaded · 4–9 next</span></div><div class=\"bar\"><i style=\"width:" + p + "%\"></i></div></section>";
+  if (!storageOK) h += "<p class=\"warnline\">This browser isn't saving progress (private window or blocked storage). Use Progress → Export to keep a copy.</p>";
+  h += "<footer class=\"foot\">v" + APP_VERSION + " · Self-study material, not official CA ANZ content. Where CA ANZ materials differ, they win.</footer></main>";
+  return h;
+}
+function chip(act, val, on, label, dis, extra) { return "<button class=\"chip" + (on ? " on" : "") + "\" data-act=\"" + act + "\" data-v=\"" + val + "\"" + (dis ? " disabled" : "") + (extra || "") + " aria-pressed=\"" + (on ? "true" : "false") + "\">" + label + "</button>"; }
+function renderSetup() {
+  var c = setup, set = SETS[c.set], subj = SUBJECTS[c.subj];
+  var h = "<main class=\"wrap narrow\"><button class=\"back\" data-act=\"home\">← Sets</button><h1>" + set.name + "</h1><p class=\"muted\">" + set.blurb + "</p>";
+  h += "<div class=\"step\"><div class=\"sl\">1 · Subject</div><div class=\"chips\">" + chip("subj", "FA", c.subj === "FA", "CAF301 Financial Accounting") + chip("subj", "FR", false, "CAF302 Financial Reporting · January", true) + "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">2 · Topics <button class=\"mini\" data-act=\"alltopics\">All loaded</button></div><div class=\"chips\">";
+  subj.topics.forEach(function (name, i) { var t = i + 1; var cnt = poolFor({ subj: c.subj, topics: [t], diff: 0, set: c.set, mixCalc: c.mixCalc, mixGloss: c.mixGloss }).length; h += chip("topic", t, c.topics.indexOf(t) > -1, "T" + t + " " + name + " <em>" + (cnt || "soon") + "</em>", !cnt); });
+  h += "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">3 · Difficulty</div><div class=\"chips\">" + DIFF.map(function (d, i) { return chip("diff", i, c.diff === i, d); }).join("") + "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">4 · Session length</div><div class=\"chips\">" + [10, 20, 50, 0].map(function (n) { return chip("len", n, c.len === n, n ? n + " <em>~" + Math.round(n * (c.set === "calc" ? 1.6 : 1)) + " min</em>" : "All"); }).join("") + "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">5 · Mode</div><div class=\"chips\">" + ["flash", "mcq", "typed"].map(function (m) { return chip("mode", m, c.mode === m, MODE_NAMES[m], set.modes.indexOf(m) < 0); }).join("") + "</div>";
+  if (c.set === "saved") h += "<p class=\"note\">Items that can't be shown in the chosen mode fall back to one that works.</p>";
+  h += "</div>";
+  if (c.set === "concept") h += "<div class=\"step\"><div class=\"sl\">Mix in</div><label class=\"tog\"><input type=\"checkbox\" id=\"mixCalc\" data-act=\"mixCalc\"" + (c.mixCalc ? " checked" : "") + "> Calculations</label><label class=\"tog\"><input type=\"checkbox\" id=\"mixGloss\" data-act=\"mixGloss\"" + (c.mixGloss ? " checked" : "") + "> Glossary definitions</label></div>";
+  var avail = poolFor(c).length, dueN = poolFor(c).filter(function (it) { return isDue(it.id); }).length;
+  h += "<div class=\"go\"><span class=\"muted\">" + avail + " match" + (avail === 1 ? "" : "es") + (dueN ? " · " + dueN + " due" : "") + "</span><button class=\"btn big\" data-act=\"start\"" + (avail ? "" : " disabled") + ">Start</button></div></main>";
+  return h;
+}
+function renderExamSetup() {
+  var c = ui.exam || (ui.exam = { subj: "FA", topics: [1, 2, 3], count: 20, mpq: 1.5 });
+  var h = "<main class=\"wrap narrow\"><button class=\"back\" data-act=\"home\">← Home</button><h1>Timed practice exam</h1><p class=\"muted\">Multiple choice across concept, calculation and Excel items. No hints and no feedback until the end. Pass mark 60%; your booking rule is 80%+.</p>";
+  h += "<div class=\"step\"><div class=\"sl\">Topics</div><div class=\"chips\">" + SUBJECTS.FA.topics.map(function (n, i) { var t = i + 1, has = ITEMS.some(function (it) { return it.subj === "FA" && it.t === t; }); return chip("etopic", t, c.topics.indexOf(t) > -1, "T" + t, !has); }).join("") + "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">Questions</div><div class=\"chips\">" + [20, 40, 60].map(function (n) { return chip("ecount", n, c.count === n, n + " <em>" + Math.round(n * c.mpq) + " min</em>"); }).join("") + "</div></div>";
+  h += "<div class=\"step\"><div class=\"sl\">Time per question</div><div class=\"chips\">" + [1, 1.5, 2].map(function (m) { return chip("empq", m, c.mpq === m, m + " min"); }).join("") + "</div><p class=\"note\">GST items are left out because GST is examined in CAF306, not CAF301.</p></div>";
+  h += "<div class=\"go\"><span class=\"muted\">" + c.count + " questions · " + Math.round(c.count * c.mpq) + " minutes</span><button class=\"btn big\" data-act=\"examstart\">Start exam</button></div></main>";
+  return h;
+}
+function metaLine(Q) {
+  var it = Q.item, r = S.items[it.id];
+  return "<div class=\"meta\"><span class=\"tag\">" + SETS[it.set].name + "</span><span class=\"tag\">T" + it.t + "</span><span class=\"dots\" title=\"" + DIFF[it.d] + "\" aria-label=\"Difficulty " + DIFF[it.d] + "\">" + [1, 2, 3].map(function (i) { return "<i class=\"" + (i <= it.d ? "f" : "") + "\"></i>"; }).join("") + "</span><span class=\"src\">" + esc(Q.src) + "</span>" + (Q.scope ? "<span class=\"tag warn\" title=\"Not examinable in CAF301\">" + Q.scope + " topic</span>" : "") + (Q.item._edited || S.edits[it.id] ? "<span class=\"tag\">Edited</span>" : "") + (r && r.n ? "<span class=\"seen\">" + r.c + "/" + r.n + "</span>" : "<span class=\"seen\">New</span>") + "</div>";
+}
+function renderQ() {
+  var Q = curQ(), n = sess.qs.length, i = sess.idx, it = Q.item;
+  if (!ui.qt0) ui.qt0 = Date.now();
+  var h = "<main class=\"wrap narrow\"><div class=\"qhead\"><button class=\"back\" data-act=\"quit\">✕ End</button><span class=\"qlabel\">" + esc(sess.label) + "</span>" + (sess.exam ? "<span id=\"clock\" class=\"clock\"></span>" : "<span class=\"qn\">" + (i + 1) + " / " + n + "</span>") + "</div><div class=\"prog\"><i style=\"width:" + pct(i, n) + "%\"></i></div>";
+  if (sess.exam) h += "<div class=\"pills\">" + sess.qs.map(function (q, k) { return "<button class=\"pill" + (k === i ? " cur" : "") + (sess.answers[k] != null ? " done" : "") + "\" data-act=\"ejump\" data-v=\"" + k + "\" aria-label=\"Question " + (k + 1) + "\">" + (k + 1) + "</button>"; }).join("") + "</div>";
+  h += "<article class=\"card\">" + metaLine(Q);
+  if (Q.title) h += "<div class=\"qtitle\">" + esc(Q.title) + "</div>";
+  h += "<div class=\"qtext\">" + Q.prompt + "</div>";
+  // hints
+  if (!sess.exam && Q.hints.length && !ui.done && Q.mode !== "flash") {
+    var hl = ["What and why", "Layout", "Formula"]; var shown = ui.hint || 0;
+    for (var k = 0; k < shown; k++) h += "<div class=\"hint\"><span>Hint " + (k + 1) + (Q.hints.length > 1 ? " · " + hl[k] : "") + "</span>" + esc(Q.hints[k]) + "</div>";
+    if (shown < Q.hints.length) h += "<button class=\"mini hintbtn\" data-act=\"hint\">Show hint " + (shown + 1) + " of " + Q.hints.length + "</button>";
+  }
+  h += "<div class=\"ans-area\">" + answerArea(Q) + "</div>";
+  h += "</article>";
+  h += "<div class=\"tools\"><button class=\"mini\" data-act=\"star\">" + (S.saved[it.id] ? "★ Saved" : "☆ Save") + "</button><button class=\"mini\" data-act=\"copyq\">Copy for Claude</button>" + (!isGen(it) && !sess.exam ? "<button class=\"mini\" data-act=\"edit\">Edit</button>" : "") + "</div>";
+  if (ui.editing) h += editPanel(it);
+  h += "</main>";
+  return h;
+}
+function answerArea(Q) {
+  var h = "";
+  if (sess.exam) {
+    var a = sess.answers[sess.idx];
+    h += "<div class=\"opts\">" + Q.opts.map(function (o, k) { return "<button class=\"opt" + (a === k ? " picked" : "") + "\" data-act=\"epick\" data-v=\"" + k + "\"><span class=\"ol\">" + String.fromCharCode(65 + k) + "</span><span>" + esc(o.text) + "</span></button>"; }).join("") + "</div>";
+    h += "<div class=\"row\">" + (sess.idx > 0 ? "<button class=\"btn ghost\" data-act=\"eprev\">Back</button>" : "") + (sess.idx < sess.qs.length - 1 ? "<button class=\"btn\" data-act=\"enext\">Next</button>" : "") + "<button class=\"btn " + (sess.idx < sess.qs.length - 1 ? "ghost" : "") + "\" data-act=\"efinish\">Finish and mark</button></div>";
+    if (ui.confirmFinish) h += "<div class=\"confirm\">" + (sess.qs.length - Object.keys(sess.answers).length) + " unanswered. Finish anyway? <button class=\"mini\" data-act=\"efinish2\">Yes, mark it</button> <button class=\"mini\" data-act=\"efinishno\">Keep going</button></div>";
+    return h;
+  }
+  if (Q.mode === "mcq") {
+    h += "<div class=\"opts\">" + Q.opts.map(function (o, k) {
+      var cls = "opt"; if (ui.done) { if (o.ok) cls += " right"; else if (ui.pick === k) cls += " wrong"; else cls += " dim"; }
+      return "<button class=\"" + cls + "\" data-act=\"pick\" data-v=\"" + k + "\"" + (ui.done ? " disabled" : "") + "><span class=\"ol\">" + String.fromCharCode(65 + k) + "</span><span>" + esc(o.text) + "</span></button>";
+    }).join("") + "</div>";
+    if (ui.done) h += feedback(Q, ui.ok, ui.pick != null && !Q.opts[ui.pick].ok ? Q.opts[ui.pick].why : null);
+  } else if (Q.mode === "typed") {
+    if (Q.ansNum != null) {
+      if (Q.steps && Q.steps.length) {
+        h += "<div class=\"steps\"><div class=\"sl\">Checkpoints (optional)</div>" + Q.steps.map(function (s, k) { var res = ui.stepRes && ui.stepRes[k]; return "<label class=\"stepin\"><span>" + esc(s.label) + "</span><input id=\"st" + k + "\" inputmode=\"decimal\" autocomplete=\"off\"" + (ui.done ? " disabled value=\"" + esc(ui.stepVals[k] || "") + "\"" : "") + ">" + (res ? "<em class=\"" + res + "\">" + (res === "ok" ? "✓" : res === "bad" ? "✗ " + fm(s.v) : fm(s.v)) + "</em>" : "") + "</label>"; }).join("") + "</div>";
+      }
+      h += "<label class=\"final\"><span>Final answer</span><input id=\"numin\" inputmode=\"decimal\" autocomplete=\"off\" placeholder=\"e.g. 12,500\"" + (ui.done ? " disabled value=\"" + esc(ui.given) + "\"" : "") + "></label>";
+      if (!ui.done) h += "<div class=\"row\"><button class=\"btn\" data-act=\"checknum\">Check</button><button class=\"mini\" data-act=\"giveup\">Show answer</button></div>";
+      else h += feedback(Q, ui.ok, ui.trapWhy);
+    } else if (Q.item.set === "glossary") {
+      h += "<p class=\"plain\"><span>Plain English</span> " + esc(Q.plain) + "</p><label class=\"final\"><span>Term</span><input id=\"txtin\" autocomplete=\"off\"" + (ui.done ? " disabled value=\"" + esc(ui.given) + "\"" : "") + "></label>";
+      if (!ui.done) h += "<div class=\"row\"><button class=\"btn\" data-act=\"checkterm\">Check</button><button class=\"mini\" data-act=\"giveupt\">Show answer</button></div>";
+      else { h += feedback(Q, ui.ok, null); if (!ui.ok && ui.given) h += "<button class=\"mini\" data-act=\"overrule\">My answer means the same: mark it right</button>"; }
+    } else {
+      h += "<textarea id=\"txtin\" rows=\"4\" placeholder=\"Write your answer, then reveal and mark yourself\"" + (ui.revealed ? " disabled" : "") + ">" + esc(ui.given || "") + "</textarea>";
+      if (!ui.revealed) h += "<div class=\"row\"><button class=\"btn\" data-act=\"reveal\">Reveal answer</button></div>";
+      else if (!ui.done) h += "<div class=\"back-face\">" + Q.back + "</div><div class=\"sl\">How did you do?</div><div class=\"row grades\"><button class=\"btn ghost\" data-act=\"self\" data-v=\"0\">Missed it</button><button class=\"btn ghost\" data-act=\"self\" data-v=\"1\">Partly</button><button class=\"btn\" data-act=\"self\" data-v=\"2\">Got it</button></div>";
+      else h += "<div class=\"back-face\">" + Q.back + "</div>" + nextRow();
+    }
+  } else { // flash
+    if (!ui.revealed) h += "<div class=\"row\"><button class=\"btn big\" data-act=\"flip\">Show answer</button></div>";
+    else {
+      h += "<div class=\"back-face\">" + Q.back + "</div>";
+      if (!ui.done) h += "<div class=\"sl\">How well did you know it?</div><div class=\"row grades\"><button class=\"btn ghost\" data-act=\"fgrade\" data-v=\"0\">Again <em>10 min</em></button><button class=\"btn ghost\" data-act=\"fgrade\" data-v=\"1\">Hard</button><button class=\"btn ghost\" data-act=\"fgrade\" data-v=\"2\">Good</button><button class=\"btn\" data-act=\"fgrade\" data-v=\"3\">Easy</button></div>";
+      else h += nextRow();
+    }
+  }
+  return h;
+}
+function nextRow() { return "<div class=\"row\"><button class=\"btn big\" data-act=\"next\">" + (sess.idx < sess.qs.length - 1 ? "Next" : "Finish") + "</button></div>"; }
+function feedback(Q, ok, why) {
+  var h = "<div class=\"fb " + (ok ? "good" : "bad") + "\"><div class=\"fbh\">" + (ok ? (ui.hint ? "Correct, with " + ui.hint + " hint" + (ui.hint > 1 ? "s" : "") : "Correct") : "Not quite") + (ok ? "" : " · answer: <b>" + esc(Q.ansText) + "</b>") + "</div>";
+  if (why) h += "<p class=\"trap\"><span>Why your answer is a trap</span> " + esc(why) + "</p>";
+  h += "<div class=\"xp\">" + Q.explain + "</div></div>" + nextRow();
+  return h;
+}
+function editPanel(item) {
+  var it = edited(item), h = "<section class=\"card edit\"><h3>Edit this card</h3><p class=\"note\">Saved on this device and included in exports. The original stays in the app; you can revert.</p>";
+  function f(id, label, val, rows) { return "<label class=\"ef\"><span>" + label + "</span><textarea id=\"" + id + "\" rows=\"" + (rows || 3) + "\">" + esc(val) + "</textarea></label>"; }
+  if (it.set === "glossary") h += f("e_term", "Term", it.term, 1) + f("e_def", "Definition", it.def) + f("e_plain", "Plain English", it.plain, 2);
+  else if (it.set === "course") h += f("e_q", "Front", it.q) + f("e_a", "Back", it.a, 5);
+  else h += f("e_q", "Question", it.q) + f("e_o", "Options, one per line. The first line is the correct answer.", it.o.join("\n"), 5) + f("e_x", "Explanation", it.x, 5);
+  h += "<div class=\"row\"><button class=\"btn\" data-act=\"esave\">Save edit</button><button class=\"btn ghost\" data-act=\"ecancel\">Cancel</button>" + (S.edits[item.id] ? "<button class=\"mini\" data-act=\"erevert\">Revert to original</button>" : "") + "</div></section>";
+  return h;
+}
+function renderReview() {
+  var res = sess.res.filter(Boolean), c = res.filter(function (r) { return r.ok; }).length, n = sess.qs.length, wrong = res.filter(function (r) { return !r.ok; });
+  var p = pct(c, n), ms = res.reduce(function (a, r) { return a + (r.ms || 0); }, 0);
+  var h = "<main class=\"wrap narrow\"><div class=\"kick\">" + esc(sess.label) + "</div><h1>" + c + " of " + n + " · " + p + "%</h1>";
+  if (sess.exam) h += "<p class=\"verdict " + (p >= 80 ? "good" : p >= 60 ? "warn" : "bad") + "\">" + (p >= 80 ? "Meets your 80% booking rule." : p >= 60 ? "Above the 60% pass mark but below your 80% booking rule." : "Below the 60% pass mark.") + "</p>";
+  h += "<p class=\"muted\">Time " + secs(Date.now() - sess.t0) + (n ? " · " + secs(ms / Math.max(1, res.length)) + " per question" : "") + "</p>";
+  // per-topic breakdown
+  var bt = {}; res.forEach(function (r) { var k = "T" + r.Q.item.t; bt[k] = bt[k] || [0, 0]; bt[k][1]++; if (r.ok) bt[k][0]++; });
+  h += "<div class=\"chips\">" + Object.keys(bt).sort().map(function (k) { return "<span class=\"chip static\">" + k + " " + bt[k][0] + "/" + bt[k][1] + "</span>"; }).join("") + "</div>";
+  h += "<div class=\"row\">" + (wrong.length ? "<button class=\"btn\" data-act=\"retry\">Retry the " + wrong.length + " I got wrong</button>" : "") + "<button class=\"btn ghost\" data-act=\"home\">Home</button></div>";
+  h += "<ol class=\"rev\">" + sess.res.map(function (r, k) {
+    if (!r) return "";
+    return "<li class=\"" + (r.ok ? "ok" : "no") + "\"><div class=\"rq\"><span class=\"rk\">" + (r.ok ? "✓" : "✗") + "</span><div class=\"rqt\">" + esc(strip(r.Q.prompt)).slice(0, 220) + (strip(r.Q.prompt).length > 220 ? "…" : "") + "</div></div><div class=\"ra\"><div><span>You</span>" + esc(r.given == null ? "(self-marked)" : r.given) + "</div><div><span>Answer</span>" + esc(strip(r.Q.ansText)).slice(0, 260) + "</div></div>" + (r.why ? "<p class=\"trap\"><span>Trap</span> " + esc(r.why) + "</p>" : "") + "<details><summary>Explanation</summary><div class=\"xp\">" + r.Q.explain + "</div></details><div class=\"tools\"><button class=\"mini\" data-act=\"rstar\" data-v=\"" + k + "\">" + (S.saved[r.Q.id] ? "★ Saved" : "☆ Save") + "</button><button class=\"mini\" data-act=\"rcopy\" data-v=\"" + k + "\">Copy for Claude</button></div></li>";
+  }).join("") + "</ol></main>";
+  return h;
+}
+function renderStats() {
+  var h = "<main class=\"wrap narrow\"><button class=\"back\" data-act=\"home\">← Home</button><h1>Progress</h1>";
+  var tot = 0, cor = 0; Object.keys(S.topics).forEach(function (k) { tot += S.topics[k].n; cor += S.topics[k].c; });
+  h += "<div class=\"stats4\"><div><b>" + tot + "</b><span>answers</span></div><div><b>" + pct(cor, tot) + "%</b><span>accuracy</span></div><div><b>" + streak() + "</b><span>day streak</span></div><div><b>" + dueItems().length + "</b><span>due now</span></div></div>";
+  h += "<h2 class=\"sh\">CAF301 by topic</h2><div class=\"tw\"><table class=\"st\"><thead><tr><th>Topic</th><th>Items</th><th>Seen</th><th>Accuracy</th><th>Avg time</th></tr></thead><tbody>";
+  SUBJECTS.FA.topics.forEach(function (name, i) {
+    var t = i + 1, its = ITEMS.filter(function (it) { return it.subj === "FA" && it.t === t; }), seen = its.filter(function (it) { return S.items[it.id] && S.items[it.id].n; }).length, s = S.topics["FA-" + t] || { n: 0, c: 0, ms: 0 }, a = pct(s.c, s.n);
+    h += "<tr" + (its.length ? "" : " class=\"off\"") + "><td>T" + t + " " + name + "</td><td class=\"n\">" + (its.length || "–") + "</td><td class=\"n\">" + (its.length ? seen : "–") + "</td><td>" + (s.n ? "<span class=\"acc\"><i class=\"" + (a >= 80 ? "g" : a >= 60 ? "w" : "b") + "\" style=\"width:" + a + "%\"></i></span> " + a + "% <em>(" + s.n + ")</em>" : "–") + "</td><td class=\"n\">" + (s.n ? secs(s.ms / s.n) : "–") + "</td></tr>";
+  });
+  h += "</tbody></table></div>";
+  h += "<h2 class=\"sh\">Recent sessions</h2>" + (S.history.length ? "<ul class=\"hist\">" + S.history.slice(0, 10).map(function (x) { return "<li><span>" + new Date(x.at).toLocaleDateString("en-AU", { day: "numeric", month: "short" }) + "</span><span>" + esc(x.label) + "</span><b>" + x.c + "/" + x.n + "</b></li>"; }).join("") + "</ul>" : "<p class=\"muted\">No sessions yet.</p>");
+  h += "<h2 class=\"sh\">Move progress between devices</h2><p class=\"muted\">Progress lives in this browser only. Copy it here, then paste it on your other device. Importing merges: for each card the most recent answer wins, and saved items and edits are combined.</p><div class=\"row\"><button class=\"btn ghost\" data-act=\"export\">Copy progress</button><button class=\"btn ghost\" data-act=\"importopen\">Paste progress</button></div>";
+  if (ui.importing) h += "<textarea id=\"importbox\" rows=\"6\" placeholder=\"Paste the copied progress here\"></textarea><div class=\"row\"><button class=\"btn\" data-act=\"importgo\">Merge into this device</button></div>";
+  h += "<h2 class=\"sh\">Reset</h2>" + (ui.confirmReset ? "<p class=\"warnline\">This deletes all progress, saved items and edits on this device. <button class=\"mini\" data-act=\"reset2\">Delete everything</button> <button class=\"mini\" data-act=\"resetno\">Cancel</button></p>" : "<button class=\"mini\" data-act=\"reset\">Reset progress on this device</button>");
+  h += "<footer class=\"foot\">v" + APP_VERSION + " · data schema " + SCHEMA + "</footer></main>";
+  return h;
+}
+function mergeState(inc) {
+  inc = migrate(inc);
+  Object.keys(inc.items).forEach(function (id) { var a = S.items[id], b = inc.items[id]; if (!a || (b.last || 0) > (a.last || 0)) S.items[id] = b; });
+  Object.keys(inc.topics).forEach(function (k) { var a = S.topics[k], b = inc.topics[k]; if (!a || b.n > a.n) S.topics[k] = b; });
+  Object.keys(inc.days).forEach(function (k) { S.days[k] = Math.max(S.days[k] || 0, inc.days[k]); });
+  Object.keys(inc.saved).forEach(function (k) { S.saved[k] = true; });
+  Object.keys(inc.edits).forEach(function (k) { var a = S.edits[k], b = inc.edits[k]; if (!a || (b.at || 0) > (a.at || 0)) S.edits[k] = b; });
+  var seen = {}; S.history = S.history.concat(inc.history).filter(function (h) { if (seen[h.at]) return false; seen[h.at] = 1; return true; }).sort(function (a, b) { return b.at - a.at; }).slice(0, 60);
+  save();
+}
+function render() {
+  var h = header();
+  if (view === "home") h += renderHome(); else if (view === "setup") h += renderSetup(); else if (view === "examsetup") h += renderExamSetup(); else if (view === "q") h += renderQ(); else if (view === "review") h += renderReview(); else if (view === "stats") h += renderStats();
+  if (ui.modal) h += "<div class=\"modal\" role=\"dialog\" aria-modal=\"true\"><div class=\"mbox\">" + ui.modal + "</div></div>";
+  h += "<div id=\"toast\" class=\"toast\" role=\"status\" hidden></div>";
+  $("#app").innerHTML = h;
+  if (view === "q") {
+    if (sess.exam) { if (!timerId) timerId = setInterval(tick, 1000); tick(); }
+    var f = $("#numin") || $("#txtin"); if (f && !f.disabled && window.innerWidth > 700) f.focus();
+  }
+}
+
+// ---------- events ----------
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
+  var Q = sess && view === "q" ? curQ() : null;
+  switch (a) {
+    case "home": stopTimer(); view = "home"; ui = {}; render(); break;
+    case "stats": view = "stats"; ui = {}; render(); break;
+    case "setup":
+      var k = b.getAttribute("data-set"), last = S.settings.last && S.settings.last.set === k ? S.settings.last : null;
+      setup = last ? JSON.parse(JSON.stringify(last)) : { set: k, subj: "FA", topics: [1, 2, 3], diff: 0, len: 10, mode: SETS[k].modes[0], mixCalc: false, mixGloss: false };
+      view = "setup"; ui = {}; render(); break;
+    case "subj": setup.subj = v; render(); break;
+    case "topic": var t = +v, ix = setup.topics.indexOf(t); if (ix > -1) setup.topics.splice(ix, 1); else setup.topics.push(t); render(); break;
+    case "alltopics": setup.topics = SUBJECTS[setup.subj].topics.map(function (x, i) { return i + 1; }).filter(function (t) { return poolFor({ subj: setup.subj, topics: [t], diff: 0, set: setup.set, mixCalc: setup.mixCalc, mixGloss: setup.mixGloss }).length; }); render(); break;
+    case "diff": setup.diff = +v; render(); break;
+    case "len": setup.len = +v; render(); break;
+    case "mode": setup.mode = v; render(); break;
+    case "mixCalc": setup.mixCalc = b.checked; render(); break;
+    case "mixGloss": setup.mixGloss = b.checked; render(); break;
+    case "start": startPractice(); break;
+    case "due": startDue(); break;
+    case "drill": startDrill(); break;
+    case "examsetup": view = "examsetup"; ui = {}; render(); break;
+    case "etopic": var et = +v, ei = ui.exam.topics.indexOf(et); if (ei > -1) { if (ui.exam.topics.length > 1) ui.exam.topics.splice(ei, 1); } else ui.exam.topics.push(et); render(); break;
+    case "ecount": ui.exam.count = +v; render(); break;
+    case "empq": ui.exam.mpq = +v; render(); break;
+    case "examstart": var cfg = ui.exam; startExam(cfg); sess.times = {}; break;
+    case "epick": sess.answers[sess.idx] = +v; logExamTime(); render(); break;
+    case "enext": logExamTime(); sess.idx++; ui = { qt0: Date.now() }; render(); window.scrollTo(0, 0); break;
+    case "eprev": logExamTime(); sess.idx--; ui = { qt0: Date.now() }; render(); break;
+    case "ejump": logExamTime(); sess.idx = +v; ui = { qt0: Date.now() }; render(); break;
+    case "efinish": logExamTime(); if (Object.keys(sess.answers).length < sess.qs.length) { ui.confirmFinish = true; render(); } else examFinish(); break;
+    case "efinish2": examFinish(); break;
+    case "efinishno": ui.confirmFinish = false; render(); break;
+    case "quit": if (sess.exam) { ui.confirmFinish = true; render(); break; } if (sess.res.filter(Boolean).length) endSession(); else { view = "home"; render(); } break;
+    case "hint": ui.hint = (ui.hint || 0) + 1; render(); break;
+    case "pick": if (ui.done) break; ui.pick = +v; finishQ(Q.opts[+v].ok, Q.opts[+v].text, Q.opts[+v].ok ? 2 : 0); break;
+    case "checknum":
+      var raw = $("#numin").value; if (!raw.trim()) { toast("Enter a final answer, or tap Show answer."); break; }
+      var val = parseNum(raw); if (isNaN(val)) { toast("Enter a number, e.g. 12500 or 12,500."); break; }
+      if (Q.steps) { ui.stepVals = []; ui.stepRes = Q.steps.map(function (s, k) { var x = $("#st" + k).value; ui.stepVals[k] = x; if (!x.trim()) return "show"; return numOK(parseNum(x), s.v, Q.cents) ? "ok" : "bad"; }); }
+      var ok = numOK(val, Q.ansNum, Q.cents); if (!ok && Math.abs(val) > 0 && numOK(-val, Q.ansNum, Q.cents)) toast("Right size, wrong sign.");
+      var trap = !ok ? Q.opts.filter(function (o) { return !o.ok && numOK(parseNum(o.text), val, Q.cents); })[0] : null;
+      ui.trapWhy = trap ? trap.why : null; finishQ(ok, fm(val, Q.cents), ok ? 2 : 0);
+      break;
+    case "giveup": if (Q.steps) { ui.stepVals = []; ui.stepRes = Q.steps.map(function () { return "show"; }); } finishQ(false, "(gave up)", 0); break;
+    case "checkterm":
+      var tv = $("#txtin").value; if (!tv.trim()) { toast("Type the term, or tap Show answer."); break; }
+      var nt = normTerm(tv), okT = [Q.term].concat(Q.alias).some(function (x) { return normTerm(x) === nt || normTerm(x).replace(/s$/, "") === nt.replace(/s$/, ""); });
+      finishQ(okT, tv, okT ? 2 : 0); break;
+    case "giveupt": finishQ(false, "(gave up)", 0); break;
+    case "overrule": var last2 = sess.res[sess.idx]; var r0 = rec(Q.id); r0.c++; r0.lapses = Math.max(0, r0.lapses - 1); r0.due = Date.now() + DAY; var tk = S.topics[topicKey(Q.item)]; if (tk) tk.c++; save(); last2.ok = true; ui.ok = true; render(); break;
+    case "reveal": ui.given = ($("#txtin") || {}).value || ""; ui.revealed = true; render(); break;
+    case "self": var g = +v; finishQ(g >= 1, ui.given || "(self-marked)", g); break;
+    case "flip": ui.revealed = true; render(); break;
+    case "fgrade": var fg = +v; finishQ(fg >= 2, null, fg); break;
+    case "next": nextQ(); break;
+    case "star": if (S.saved[Q.id]) delete S.saved[Q.id]; else S.saved[Q.id] = true; save(); render(); break;
+    case "copyq": copyText(claudeText(sess.res[sess.idx] || { Q: Q, ok: null, given: null })); break;
+    case "edit": ui.editing = !ui.editing; render(); break;
+    case "ecancel": ui.editing = false; render(); break;
+    case "esave":
+      var it = Q.item, ed = { at: Date.now() };
+      if (it.set === "glossary") { ed.term = $("#e_term").value.trim(); ed.def = $("#e_def").value.trim(); ed.plain = $("#e_plain").value.trim(); }
+      else if (it.set === "course") { ed.q = $("#e_q").value.trim(); ed.a = $("#e_a").value.trim(); }
+      else { ed.q = $("#e_q").value.trim(); ed.o = $("#e_o").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean); ed.x = $("#e_x").value.trim(); if (ed.o.length < 2) { toast("Give at least two options."); break; } }
+      S.edits[it.id] = ed; save(); sess.qs[sess.idx] = buildQ(it, Q.mode, null); ui = { qt0: Date.now() }; toast("Edit saved."); render(); break;
+    case "erevert": delete S.edits[Q.id]; save(); sess.qs[sess.idx] = buildQ(Q.item, Q.mode, null); ui = { qt0: Date.now() }; toast("Back to the original."); render(); break;
+    case "retry":
+      var wr = sess.res.filter(function (r) { return r && !r.ok; }).map(function (r) { var q = r.Q; return buildQ(q.item, sess.exam ? "mcq" : q.mode, q.inst ? q.inst.seed : null); }).filter(Boolean);
+      sess = { kind: "retry", label: "Retry · " + sess.label.replace(/^Retry · /, ""), qs: wr, idx: 0, res: [], t0: Date.now(), exam: false, answers: {} }; ui = {}; view = "q"; render(); window.scrollTo(0, 0); break;
+    case "rstar": var rr = sess.res[+v]; if (S.saved[rr.Q.id]) delete S.saved[rr.Q.id]; else S.saved[rr.Q.id] = true; save(); render(); break;
+    case "rcopy": copyText(claudeText(sess.res[+v])); break;
+    case "closemodal": ui.modal = null; render(); break;
+    case "export": copyText(JSON.stringify(S)); break;
+    case "importopen": ui.importing = true; render(); break;
+    case "importgo": try { var inc = JSON.parse($("#importbox").value); mergeState(inc); ui.importing = false; toast("Merged."); render(); } catch (err) { toast("That text isn't valid progress data. Copy it again from the other device."); } break;
+    case "reset": ui.confirmReset = true; render(); break;
+    case "resetno": ui.confirmReset = false; render(); break;
+    case "reset2": S = freshState(); save(); ui = {}; toast("Progress deleted."); render(); break;
+  }
+});
+function logExamTime() { if (!sess || !sess.exam) return; sess.times = sess.times || {}; sess.times[sess.idx] = (sess.times[sess.idx] || 0) + (Date.now() - (ui.qt0 || Date.now())); ui.qt0 = Date.now(); }
+document.addEventListener("keydown", function (e) {
+  if (view !== "q" || !sess) return;
+  var tag = (e.target.tagName || "").toLowerCase();
+  if (e.key === "Enter" && tag === "input") { e.preventDefault(); var b = document.querySelector("[data-act=checknum],[data-act=checkterm],[data-act=next]"); if (b) b.click(); return; }
+  if (tag === "textarea" || tag === "input") return;
+  var Q = curQ();
+  if (/^[1-4a-d]$/i.test(e.key) && Q.opts && (Q.mode === "mcq" || sess.exam)) { var k = /\d/.test(e.key) ? +e.key - 1 : e.key.toLowerCase().charCodeAt(0) - 97; var btn = document.querySelector("[data-act=" + (sess.exam ? "epick" : "pick") + "][data-v=\"" + k + "\"]"); if (btn) btn.click(); }
+  else if (e.key === "Enter" || e.key === " ") { var nb = document.querySelector("[data-act=next],[data-act=flip]"); if (nb) { e.preventDefault(); nb.click(); } }
+});
+render();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=1").catch(function () {}); }); }</script>
+</body>
+</html>
