@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#1D5E48">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CA Revision">
+<meta name="apple-mobile-web-app-title" content="CA Foundations">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="icons/icon-192.png?v=2">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>CA Foundations Revision</title>
+<title>CA Foundations App</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -528,7 +528,7 @@ function bankCount(subj) { return ITEMS.filter(function (it) { return it.subj ==
 function setCount(set, subj) { if (set === "saved") return Object.keys(S.saved).filter(function (id) { return BYID[id] && BYID[id].subj === subj; }).length; return ITEMS.filter(function (it) { return it.set === set && it.subj === subj; }).length; }
 function header() {
   var st = streak();
-  return "<header class=\"top\"><button class=\"brand\" data-act=\"home\" aria-label=\"Home\"><span class=\"mark\" aria-hidden=\"true\"><i></i><i></i></span><span>CA Revision</span></button><nav><button class=\"tlink\" data-act=\"stats\">Progress</button><span class=\"streak\" title=\"Days in a row with at least one answer\"><b>" + st + "</b> day" + (st === 1 ? "" : "s") + "</span></nav></header>";
+  return "<header class=\"top\"><button class=\"brand\" data-act=\"home\" aria-label=\"Home\"><span class=\"mark\" aria-hidden=\"true\"><i></i><i></i></span><span>CA Foundations App</span></button><nav><button class=\"tlink\" data-act=\"stats\">Progress</button><span class=\"streak\" title=\"Days in a row with at least one answer\"><b>" + st + "</b> day" + (st === 1 ? "" : "s") + "</span></nav></header>";
 }
 function renderHome() {
   var cs = CUR(), sub = SUBJECTS[cs], today = S.days[dkey()] || 0, due = dueItems().filter(function (it) { return it.subj === cs; }).length, w = weakestTopic(cs), n = bankCount(cs), ng = ITEMS.filter(function (it) { return it.subj === cs && isGen(it); }).length;
@@ -814,6 +814,6 @@ document.addEventListener("keydown", function (e) {
 });
 render();
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=2").catch(function () {}); }); }</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=3").catch(function () {}); }); }</script>
 </body>
 </html>

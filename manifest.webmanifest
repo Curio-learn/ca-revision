@@ -1,6 +1,6 @@
 {
-  "name": "CA Foundations Revision",
-  "short_name": "CA Revision",
+  "name": "CA Foundations App",
+  "short_name": "CA Foundations",
   "start_url": "./?source=homescreen",
   "scope": "./",
   "display": "standalone",

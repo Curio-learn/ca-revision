@@ -1,4 +1,4 @@
-# CA Foundations Revision
+# CA Foundations App
 
 A study app for CA ANZ Foundations, one course at a time, all in one app. It runs entirely in the browser: no accounts and no server. Progress is stored in the browser's localStorage (use Progress → Copy/Paste progress to move it between devices).
 
