@@ -1,0 +1,83 @@
+"""Mistake taxonomy. Every wrong option in the bank carries one of these tags.
+Add new tags here as later subtopics are written; never rename an existing tag
+(saved progress counts mistakes by tag)."""
+from bank_lib import mistake
+
+mistake("High–low and cost estimation", {
+    "hl-cost-points": "Chose the high and low points by cost instead of activity",
+    "hl-mixed-rows": "Paired an activity level with the cost from a different row",
+    "hl-avg-cost": "Used average cost (total ÷ activity) as the variable rate",
+    "hl-abnormal-point": "Kept an abnormal period as a high or low point",
+    "hl-fixed-wrong": "Backed out fixed cost using mismatched cost and activity",
+    "hl-step-unadjusted": "Didn't remove a step cost before applying high–low",
+    "hl-step-sign": "Adjusted for the step cost in the wrong direction",
+})
+mistake("Cost behaviour and classification", {
+    "cb-product-period": "Misclassified a product cost as a period cost (or the reverse)",
+    "cb-behaviour": "Misjudged cost behaviour (fixed vs variable)",
+    "cb-direct-indirect": "Confused direct and indirect for the cost object",
+    "cb-step-type": "Confused step-variable with step-fixed",
+    "cb-traceability-vs-behaviour": "Mixed up traceability (direct/indirect) with behaviour (fixed/variable)",
+    "cb-intercept-literal": "Read the cost-function intercept as the cost of shutting down",
+    "cb-avg-vs-marginal": "Treated average cost as the marginal (variable) cost",
+    "cb-mixed-as-variable": "Treated a mixed cost as purely variable",
+    "cb-unit-cost-constant": "Treated cost per unit as constant when volume changes",
+    "cb-fixed-direction": "Moved fixed cost per unit the wrong way when volume changed",
+    "cb-pct-shortcut": "Scaled by the % change in volume instead of recalculating",
+    "cb-step-ignored": "Ignored a step in a step cost",
+    "cb-step-rounding": "Rounded the number of steps the wrong way",
+    "cb-unitised-fixed": "Unitised a fixed cost and then scaled it with volume",
+    "cb-prime-only": "Used prime cost only and left out manufacturing overhead",
+    "cb-variable-only": "Counted only variable manufacturing costs as product cost",
+    "cb-threshold-ignored": "Ignored a contract threshold and charged the rate on every unit",
+    "cb-relevant-range": "Ignored the relevant range",
+})
+mistake("Absorption vs variable costing", {
+    "av-fmoh-period": "Treated FMOH as a period cost under absorption costing (or a product cost under variable)",
+    "av-varsell-inventoried": "Treated variable selling costs as product (inventoried) costs",
+    "av-recon-includes-variable": "Included variable costs (labour, materials, selling) in the profit difference",
+    "av-wrong-direction": "Got the direction of the profit difference wrong",
+    "av-ignore-opening": "Ignored FMOH in opening inventory",
+    "av-current-rate-opening": "Valued opening inventory at the current FMOH rate after the rate changed (FIFO)",
+    "av-prior-rate-closing": "Valued closing inventory at last period's FMOH rate",
+    "av-gp-cm-mix": "Mixed up gross profit (absorption) and contribution margin (variable) formats",
+    "av-varsell-in-cogs": "Deducted variable selling costs above gross profit",
+    "av-fmoh-rate-denominator": "Spread FMOH over units sold instead of units produced",
+    "av-varsell-produced": "Charged variable selling costs on units produced, not units sold",
+    "av-wrong-method": "Calculated profit under the other costing method",
+    "av-closing-vs-change": "Treated the profit difference as FMOH in closing inventory, not the change in inventory",
+    "av-total-fmoh": "Used total FMOH incurred instead of the FMOH held in inventory",
+    "av-timing": "Thought the methods give different lifetime profits (the difference is only timing)",
+    "av-volume-variance": "Left out the production volume (under/overapplied FMOH) adjustment",
+    "av-concept": "Misread what absorption or variable costing measures",
+})
+mistake("Process costing", {
+    "pc-same-eu": "Used the same equivalent units for materials and conversion",
+    "pc-spoil-full-conversion": "Gave spoiled units full conversion when inspection is part-way",
+    "pc-normal-expensed": "Expensed normal spoilage instead of adding it to transferred-out cost",
+    "pc-abnormal-in-inventory": "Left abnormal spoilage in inventory instead of expensing it",
+    "pc-normal-base": "Misread the normal spoilage base (good units vs units passing inspection)",
+    "pc-omit-opening": "Left out opening WIP costs (weighted average includes them)",
+    "pc-wip-full": "Treated ending WIP as fully complete for conversion",
+    "pc-dm-timing": "Got the timing of materials wrong (added at start vs part-way)",
+    "pc-ignore-spoilage-eu": "Left spoiled units out of the equivalent units",
+    "pc-spoil-asset": "Treated spoilage as an inventory asset",
+})
+mistake("Job costing and overhead", {
+    "jc-cogm-unfinished": "Included unfinished jobs in COGM",
+    "jc-cogm-excl-opening-wip": "Left out opening WIP costs of jobs completed this period",
+    "jc-cogm-vs-cogs": "Confused COGM with COGS",
+    "jc-applied-prior": "Included prior-period overhead in this period's applied overhead",
+    "jc-applied-excl-unfinished": "Left unfinished jobs out of applied overhead",
+    "jc-underover-direction": "Got under/overapplied overhead or its COGS adjustment the wrong way",
+    "jc-opening-fg-sold": "Treated a job in opening finished goods as sold when it wasn't",
+    "jc-cogm-opening-fg": "Included a job from opening finished goods in this period's COGM",
+    "jc-opening-fg-omitted": "Left out a job from opening finished goods that was sold",
+    "jc-prior-rate": "Used a prior period's overhead rate",
+    "jc-actual-oh": "Applied actual overhead instead of the predetermined rate",
+    "jc-applied-vs-budget": "Compared applied overhead with budgeted, not actual, overhead",
+    "jc-actual-vs-estimated": "Compared actual overhead with estimated overhead instead of applied",
+    "jc-omit-cost": "Left out a direct cost of the job",
+    "jc-proration": "Misapplied the rule for disposing of under/overapplied overhead",
+    "jc-cogs-vs-cogm": "Used COGS where COGM was asked (or the reverse)",
+})

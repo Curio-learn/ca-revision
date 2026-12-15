@@ -1,6 +1,6 @@
 // Bump VERSION on every deploy so phones fetch the new app.
-var VERSION = "ca-rev-v3";
-var CONTENT = ["./content/caf304-t1.js?v=2", "./content/caf304-t2.js?v=2", "./content/caf304-t3.js?v=2", "./content/caf304-t45.js?v=2"];
+var VERSION = "ca-rev-v4";
+var CONTENT = ["./content/caf304-t1.js?v=3", "./content/caf304-t2.js?v=3", "./content/caf304-t3.js?v=3", "./content/caf304-t45.js?v=3", "./content/caf304-bank.js?v=3"];
 var FILES = ["./", "./index.html", "./manifest.webmanifest?v=3", "./icons/icon-192.png?v=2", "./icons/icon-512.png?v=2", "./icons/apple-touch-icon.png?v=2"].concat(CONTENT);
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
