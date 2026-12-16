@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14181f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Interview Floor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=2">
+<title>BofA Interview Floor</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#14181f;--mut:#6b7280;--line:#e4e2dc;--acc:#1f4fd8;--acc-soft:#e8eefc;--bad:#b42318;--bad-soft:#fdecea;--mid:#b54708;--mid-soft:#fff3e0;--ok:#127a3e;--ok-soft:#e6f4ec;--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1217;--card:#181c23;--ink:#eef0f3;--mut:#9aa3af;--line:#2a2f38;--acc:#7aa2ff;--acc-soft:#1c2740;--bad:#ff8a80;--bad-soft:#3a1d1b;--mid:#ffb74d;--mid-soft:#3a2a14;--ok:#6fd49a;--ok-soft:#163223}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.brand{font-weight:750;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:.8rem}
+a.back,button.link{color:var(--acc);text-decoration:none;font-weight:600;background:none;border:0;font-size:.95rem;padding:6px 0;cursor:pointer}
+h1{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px}
+.mut{color:var(--mut)}
+.sl{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
+.decks{display:grid;gap:8px}
+.deck{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;font-weight:600;cursor:pointer}
+.deck.on{border-color:var(--acc);background:var(--acc-soft)}
+.deck span{font-weight:500;color:var(--mut);font-size:.85rem}
+.deck .wk{color:var(--bad)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line)}
+.toggle b{display:block}
+.toggle small{color:var(--mut)}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:var(--line);border-radius:30px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked+i{background:var(--acc)}
+.sw input:checked+i:before{transform:translateX(22px)}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;border:0;background:var(--acc);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn:disabled{opacity:.4}
+.row{display:grid;gap:10px;margin-top:22px}
+.bar{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:10px}
+.card{flex:1;min-height:52vh;background:var(--card);border-radius:var(--r);border:1.5px solid var(--line);padding:22px 22px 26px;display:flex;flex-direction:column;cursor:pointer;user-select:none;position:relative}
+.card.back{cursor:default}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
+.q{font-size:1.55rem;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:14px 0 0}
+.card.back .q{font-size:1.05rem;color:var(--mut);font-weight:600;margin-top:8px}
+ul.a{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+ul.a li{font-size:1.2rem;line-height:1.35;padding-left:18px;position:relative}
+ul.a li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+ul.a li.chk{color:var(--mid);font-size:1rem}
+ul.a li.chk:before{background:var(--mid)}
+.hint{margin-top:auto;padding-top:18px;text-align:center;color:var(--mut);font-size:.9rem}
+.timer{margin:auto auto 0;padding-top:20px;text-align:center}
+.timer svg{width:96px;height:96px;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:7}
+.timer .tr{stroke:var(--line)}.timer .tp{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer .tn{font-size:1.6rem;font-weight:750;margin-top:-66px;height:66px}
+.timer .tl{color:var(--mut);font-size:.85rem;margin-top:4px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.rate button{padding:16px 6px;border-radius:14px;border:0;font-size:1rem;font-weight:700;cursor:pointer}
+.rate small{display:block;font-weight:500;font-size:.72rem;opacity:.8;margin-top:2px}
+.r1{background:var(--bad-soft);color:var(--bad)}.r2{background:var(--mid-soft);color:var(--mid)}.r3{background:var(--ok-soft);color:var(--ok)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.stats div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.stats b{display:block;font-size:2rem;line-height:1}
+.stats span{color:var(--mut);font-size:.85rem}
+.list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.list li em{font-style:normal;font-size:.75rem;font-weight:700;margin-right:6px}
+.list .e1{color:var(--bad)}.list .e2{color:var(--mid)}
+.foot{margin-top:auto;padding-top:26px;font-size:.78rem;color:var(--mut);text-align:center}
+kbd{font:inherit;font-size:.75rem;border:1px solid var(--line);border-radius:5px;padding:0 4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Cards: [id, deck, question, [answer lines], optional "check" line] */
+var DECKS = { T: "Technicals", F: "Fit & Motivation", D: "Deal & Market", H: "Memory Hooks" };
+var CARDS = [
+[1,"T","How do the three statements link?",["Net income → top of the cash flow statement","Net income → retained earnings (equity)","Change in cash → cash on the balance sheet","Capex and depreciation move PP&E"]],
+[2,"T","Depreciation +$10, 30% tax. Income statement?",["EBIT −10","Tax −3","Net income −7"]],
+[3,"T","Depreciation +$10. Cash flow statement?",["Net income −7","Add back depreciation +10","Cash +3"]],
+[4,"T","Depreciation +$10. Balance sheet?",["Assets: cash +3, PP&E −10 → −7","Equity: retained earnings −7","Balances"]],
+[5,"T","Why does depreciation increase cash?",["It's non-cash","Only cash effect = the tax saving ($3)"]],
+[6,"T","Enterprise value vs equity value?",["Equity value = to shareholders (share price × diluted shares)","EV = the core business, to all capital providers"]],
+[7,"T","Bridge from equity value to EV?",["+ debt","+ preferred equity","+ minority interest","− cash"]],
+[8,"T","Why add debt and subtract cash?",["Buyer assumes the debt","The cash can pay it down","EV is capital-structure neutral"]],
+[9,"T","Which multiples pair with EV vs equity value?",["EV: EBITDA, EBIT, revenue (pre-interest)","Equity value: net income / P/E (post-interest)"]],
+[10,"T","Three main valuation methods?",["DCF (intrinsic)","Trading comps (relative)","Precedent transactions (relative)"]],
+[11,"T","Which method usually gives the highest value, and why?",["Precedent transactions","They include a control premium"]],
+[12,"T","Where does book value fit?",["Price-to-book for banks and insurers (FIG)","Not a main method"]],
+[13,"T","What is WACC?",["Blended required return of debt and equity","Weighted by capital structure","The DCF discount rate"]],
+[14,"T","WACC formula?",["(E/V × Re) + (D/V × Rd × (1 − t))"]],
+[15,"T","Cost of equity?",["CAPM","Risk-free rate + beta × equity risk premium"]],
+[16,"T","Why is debt cheaper than equity?",["Lower risk: ranks ahead, often secured, contractual payments","Interest is tax deductible"]],
+[17,"T","Why not fund everything with debt?",["Distress risk rises","Raises the cost of both debt and equity","So WACC eventually rises"]],
+[18,"T","Unlevered free cash flow?",["EBIT × (1 − t)","+ D&A","− capex","− increase in net working capital"]],
+[19,"T","Terminal value methods?",["Perpetuity growth: FCF × (1 + g) / (WACC − g)","Exit multiple: final-year EBITDA × multiple"]],
+[20,"T","My restructuring edge?",["In distress, value flows down the capital structure","Secured → unsecured → equity (often wiped out)","Australian tools: voluntary administration, DOCA, schemes"]],
+[21,"F","Pitch structure?",["Ord Minnett: team leader in 8 months, 12 people, $62.6B FUA, Baillieu + Morgan Stanley migrations","Saw the deal side","MAF alongside work, WAM 87.6, finished early","Why IB → why BofA"]],
+[22,"F","Why IB, the three beats?",["1) Saw two acquisitions from the ops side, wanted the deal itself","2) The MAF proves the pivot","3) Meritocracy, measured on performance","Evidence: promoted in 8 months"]],
+[23,"F","Why not consulting or restructuring?",["Consulting advises, rarely executes","Restructuring covers only distress","IB: full lifecycle + the transaction"]],
+[24,"F","Why BofA, three reasons?",["1) Top Australian FIG M&A adviser (Bain–Perpetual, Zurich–ClearView); fits my wealth background","2) Global US platform, cross-border work","3) Leaner Sydney team → responsibility early"],"Check before saying it: both deals were announced in 2026 (Zurich–ClearView Feb, Bain–Perpetual Mar), so they can't support a '#1 in 2025' claim. Confirm the league-table source and BofA's role on each."],
+[25,"F","Which team do I want?",["FIG (wealth/stockbroking background)","Second choice: M&A"]],
+[26,"F","“Any other processes?”",["Don't volunteer it","If asked: “I've accepted a restructuring advisory role starting in January, but IB is my target and BofA is my first choice.”","Never lie"]],
+[27,"F","STAR split?",["Situation + Task 20%","Action 60%: say “I”","Result 20%: a number + the lesson"]],
+[28,"F","My four stories?",["Leadership: team of 12","Pressure: Baillieu / Morgan Stanley migration","Change: online application rollout","Mistake: caught, fixed, process changed"]],
+[29,"F","If I don't know a technical?",["“I haven't worked through that, but here's how I'd approach it.”","Reason aloud","Never bluff"]],
+[30,"D","Bain–Perpetual: headline terms?",["Announced March 2026","A$500m upfront (cash- and debt-free)","+ earn-out up to A$50m","Up to about A$550m"]],
+[31,"D","Bain–Perpetual: the business?",["About A$22bn funds under advice","Revenue about A$236m","Pre-tax profit about A$51.5m (down 5%)"]],
+[32,"D","Bain–Perpetual: implied multiples?",["About 2.1x revenue","About 9.7x pre-tax profit","(on the A$500m upfront)"]],
+[33,"D","Perpetual's rationale?",["Pay down debt","Focus on Asset Management + Corporate Trust","Carve-out after the KKR deal (A$2.18bn) collapsed"]],
+[34,"D","Bain's rationale?",["Advice is fragmented","Buy-and-build consolidation platform"]],
+[35,"D","Key risk, and why the earn-out?",["Adviser retention: value walks out with the advisers","Earn-out shares that risk with the seller"]],
+[36,"D","Australian M&A in 2025?",["Volume and count up about 9%","Highest since 2021","Inbound up about 47%"]],
+[37,"D","Qube deal?",["Macquarie Asset Management consortium","A$5.20/share cash, 28% premium","About A$11.7bn EV, by scheme","Biggest since AirTrunk (A$24bn, 2024)"],"Check before saying it: the 'biggest since AirTrunk' ranking wasn't verified."],
+[38,"H","Hook: three statements?",["Three arrows:","NI → top of cash flow","NI → retained earnings","Δ cash → balance sheet cash"]],
+[39,"H","Hook: depreciation +$10?",["“Down 7, up 3, balance on 7.”"]],
+[40,"H","Hook: EV vs equity?",["The house","Deposit = equity value","Full price = EV (deposit + mortgage − cash left in the house)"]],
+[41,"H","Hook: valuation methods?",["“One intrinsic, two relative.”","Precedents highest (control premium)"]],
+[42,"H","Questions to ask them?",["When does the 2027 class start?","How is team placement decided?","What separates analysts promoted early?"]]
+];
+var BY = {}; CARDS.forEach(function (c) { BY[c[0]] = c; });
+var KEY = "bofa-floor-v1", AGAIN_GAP = 2, HARD_GAP = 7, ALOUD = 45;
+
+/* ---------- storage ---------- */
+var S;
+function fresh() { return { v: 1, deck: "ALL", aloud: false, cards: {}, sessions: 0 }; }
+function load() { try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); } if (!S.cards) S.cards = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function st(id) { return S.cards[id] || (S.cards[id] = { seen: 0, a: 0, h: 0, g: 0, w: 0, last: null }); }
+function weak(id) { var c = S.cards[id]; return !!(c && c.seen && c.w > 0); }
+
+/* ---------- session ---------- */
+var view = "home", sess = null, tick = null;
+function pool(deck) { return CARDS.filter(function (c) { return deck === "ALL" || c[1] === deck; }).map(function (c) { return c[0]; }); }
+function order(ids) {
+  // weakest first, then never seen, then mastered; shuffle within each band
+  return ids.map(function (id) { var c = S.cards[id]; var band = !c || !c.seen ? 1 : c.w > 0 ? 0 : 2; return { id: id, k: band * 10 - (c ? c.w : 0) + Math.random() }; })
+    .sort(function (x, y) { return x.k - y.k; }).map(function (x) { return x.id; });
+}
+function start(ids, label) {
+  if (!ids.length) return;
+  sess = { label: label, queue: order(ids), total: ids.length, done: {}, first: {}, flipped: false, cur: null, left: 0 };
+  view = "card"; next();
+}
+function next() {
+  stopTick();
+  if (!sess.queue.length) return finish();
+  sess.cur = sess.queue.shift(); sess.flipped = false;
+  sess.left = S.aloud ? ALOUD : 0;
+  if (S.aloud) tick = setInterval(function () { sess.left--; if (sess.left <= 0) { sess.left = 0; stopTick(); } paint(); }, 1000);
+  paint();
+}
+function stopTick() { if (tick) { clearInterval(tick); tick = null; } }
+function flip() { if (view !== "card" || sess.flipped || sess.left > 0) return; sess.flipped = true; paint(); }
+function rate(r) {
+  if (view !== "card" || !sess.flipped) return;
+  var id = sess.cur, c = st(id);
+  if (!(id in sess.first)) { // first rating this session drives long-term weakness
+    sess.first[id] = r; c.seen++;
+    if (r === 1) { c.a++; c.w = Math.min(5, c.w + 2); } else if (r === 2) { c.h++; c.w = Math.min(5, c.w + 1); } else { c.g++; c.w = Math.max(0, c.w - 1); }
+  }
+  c.last = r; save();
+  if (r === 1) sess.queue.splice(Math.min(AGAIN_GAP, sess.queue.length), 0, id);
+  else if (r === 2) sess.queue.splice(Math.min(HARD_GAP, sess.queue.length), 0, id);
+  else sess.done[id] = 1;
+  next();
+}
+function finish() {
+  stopTick(); S.sessions++; save();
+  var ids = Object.keys(sess.first).map(Number);
+  sess.mastered = ids.filter(function (id) { return sess.first[id] === 3; });
+  sess.revisit = ids.filter(function (id) { return sess.first[id] !== 3; });
+  sess.unfinished = sess.queue.slice(); // ended early
+  sess.queue.forEach(function (id) { if (sess.revisit.indexOf(id) < 0 && sess.mastered.indexOf(id) < 0) sess.revisit.push(id); });
+  view = "end"; paint();
+}
+
+/* ---------- views ---------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); }
+function deckBtn(k, name) {
+  var ids = pool(k), w = ids.filter(weak).length;
+  return "<button class=\"deck" + (S.deck === k ? " on" : "") + "\" data-act=\"deck\" data-v=\"" + k + "\">" + name + "<span>" + ids.length + " cards" + (w ? " · <b class=\"wk\">" + w + " weak</b>" : "") + "</span></button>";
+}
+function home() {
+  var all = pool("ALL"), weakAll = all.filter(weak), seen = all.filter(function (id) { return S.cards[id] && S.cards[id].seen; }).length;
+  var h = "<header><div class=\"brand\">BofA Interview Floor<small>" + seen + "/" + all.length + " seen · " + weakAll.length + " weak</small></div><a class=\"back\" href=\"../\">CA app</a></header>";
+  h += "<h1>Say it before you see it.</h1><p class=\"mut\">Weak cards come first. Again returns within 3 cards, Hard within 8, Got it leaves the session.</p>";
+  h += "<div class=\"sl\">Deck</div><div class=\"decks\">" + deckBtn("ALL", "All") + Object.keys(DECKS).map(function (k) { return deckBtn(k, DECKS[k]); }).join("") + "</div>";
+  h += "<div class=\"sl\">Mode</div><label class=\"toggle\"><div><b>Say it aloud</b><small>45-second countdown before you can flip</small></div><span class=\"sw\"><input type=\"checkbox\" data-act=\"aloud\"" + (S.aloud ? " checked" : "") + "><i></i></span></label>";
+  var dw = pool(S.deck).filter(weak);
+  h += "<div class=\"row\"><button class=\"btn\" data-act=\"go\">Start " + (S.deck === "ALL" ? "all cards" : DECKS[S.deck]) + "</button><button class=\"btn ghost\" data-act=\"goweak\"" + (dw.length ? "" : " disabled") + ">Weak cards only" + (dw.length ? " (" + dw.length + ")" : "") + "</button></div>";
+  h += "<div class=\"foot\">Saved on this device only · <button class=\"link\" data-act=\"reset\" style=\"font-size:.78rem\">Reset progress</button></div>";
+  return h;
+}
+function cardView() {
+  var c = BY[sess.cur], doneN = Object.keys(sess.done).length, pct = Math.round(doneN / sess.total * 100);
+  var h = "<header><button class=\"link\" data-act=\"end\">✕ End</button><span class=\"mut\" style=\"font-size:.85rem\">" + esc(sess.label) + "</span></header>";
+  h += "<div class=\"bar\"><i style=\"width:" + pct + "%\"></i></div><div class=\"meta\"><span>" + doneN + "/" + sess.total + " cleared</span><span>" + sess.queue.length + " left in queue</span></div>";
+  if (!sess.flipped) {
+    h += "<div class=\"card\" data-act=\"flip\" role=\"button\" tabindex=\"0\"><div class=\"tag\">" + DECKS[c[1]] + "</div><p class=\"q\">" + esc(c[2]) + "</p>";
+    if (sess.left > 0) {
+      var C = 2 * Math.PI * 42, off = C * (1 - sess.left / ALOUD);
+      h += "<div class=\"timer\"><svg viewBox=\"0 0 100 100\"><circle class=\"tr\" cx=\"50\" cy=\"50\" r=\"42\"/><circle class=\"tp\" cx=\"50\" cy=\"50\" r=\"42\" stroke-dasharray=\"" + C.toFixed(1) + "\" stroke-dashoffset=\"" + off.toFixed(1) + "\"/></svg><div class=\"tn\">" + sess.left + "</div><div class=\"tl\">Answer out loud now</div></div>";
+    } else h += "<div class=\"hint\">Tap to flip <kbd>space</kbd></div>";
+    h += "</div>";
+  } else {
+    h += "<div class=\"card back\"><div class=\"tag\">" + DECKS[c[1]] + "</div><p class=\"q\">" + esc(c[2]) + "</p><ul class=\"a\">" + c[3].map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + (c[4] ? "<li class=\"chk\">" + esc(c[4]) + "</li>" : "") + "</ul></div>";
+    h += "<div class=\"rate\"><button class=\"r1\" data-act=\"rate\" data-v=\"1\">Again<small>within 3</small></button><button class=\"r2\" data-act=\"rate\" data-v=\"2\">Hard<small>within 8</small></button><button class=\"r3\" data-act=\"rate\" data-v=\"3\">Got it<small>done</small></button></div>";
+  }
+  return h;
+}
+function endView() {
+  var h = "<header><div class=\"brand\">Session done<small>" + esc(sess.label) + "</small></div></header>";
+  h += "<div class=\"stats\"><div><b>" + sess.mastered.length + "</b><span>mastered first time</span></div><div><b>" + sess.revisit.length + "</b><span>to revisit</span></div></div>";
+  if (sess.unfinished.length) h += "<p class=\"mut\" style=\"margin-top:12px\">Ended early: " + sess.unfinished.length + " cards still in the queue are counted as to revisit.</p>";
+  if (sess.revisit.length) {
+    h += "<div class=\"sl\">To revisit</div><ul class=\"list\">" + sess.revisit.map(function (id) { var r = sess.first[id]; return "<li>" + (r === 1 ? "<em class=\"e1\">AGAIN</em>" : r === 2 ? "<em class=\"e2\">HARD</em>" : "<em>NOT SEEN</em>") + esc(BY[id][2]) + "</li>"; }).join("") + "</ul>";
+  }
+  h += "<div class=\"row\">" + (sess.revisit.length ? "<button class=\"btn\" data-act=\"redo\">Redo weak cards (" + sess.revisit.length + ")</button>" : "") + "<button class=\"btn ghost\" data-act=\"home\">Back to decks</button></div>";
+  return h;
+}
+function paint() {
+  var el = document.getElementById("app");
+  el.innerHTML = "<div class=\"wrap\">" + (view === "home" ? home() : view === "card" ? cardView() : endView()) + "</div>";
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("[data-act]"); if (!t) return; var a = t.getAttribute("data-act"), v = t.getAttribute("data-v");
+  if (a === "deck") { S.deck = v; save(); paint(); }
+  else if (a === "go") start(pool(S.deck), S.deck === "ALL" ? "All cards" : DECKS[S.deck]);
+  else if (a === "goweak") start(pool(S.deck).filter(weak), "Weak cards · " + (S.deck === "ALL" ? "All" : DECKS[S.deck]));
+  else if (a === "flip") flip();
+  else if (a === "rate") rate(+v);
+  else if (a === "end") finish();
+  else if (a === "redo") start(sess.revisit.slice(), "Redo weak cards");
+  else if (a === "home") { view = "home"; paint(); }
+  else if (a === "reset") { if (confirmReset()) { S = fresh(); save(); paint(); } }
+});
+document.addEventListener("change", function (e) { if (e.target.getAttribute("data-act") === "aloud") { S.aloud = e.target.checked; save(); } });
+document.addEventListener("keydown", function (e) {
+  if (view !== "card") return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+  else if (e.key === "1" || e.key === "2" || e.key === "3") rate(+e.key);
+});
+var resetArmed = 0;
+function confirmReset() { // two taps instead of a blocking dialog
+  if (Date.now() - resetArmed < 4000) return true;
+  resetArmed = Date.now(); var b = document.querySelector("[data-act=reset]"); if (b) b.textContent = "Tap again to wipe all progress"; return false;
+}
+load(); paint();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=1").catch(function () {});
+</script>
+</body>
+</html>

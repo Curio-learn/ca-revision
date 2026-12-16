@@ -583,6 +583,7 @@ function renderHome() {
   Object.keys(SETS).forEach(function (k) { var c = setCount(k, cs); if (!c && k !== "saved") return; h += "<button class=\"set\" data-act=\"setup\" data-set=\"" + k + "\"><span class=\"sn\">" + SETS[k].name + "</span><span class=\"sb\">" + SETS[k].blurb + "</span><span class=\"sc\">" + c + (k === "calc" ? " templates" : k === "saved" ? " saved" : " items") + "</span></button>"; });
   h += "</div></section>";
   h += "<section class=\"bankbar\"><div class=\"bl\"><span>" + sub.code + " bank: <b>" + (n - ng) + "</b> written items + <b>" + ng + "</b> calculation templates (new numbers every time)</span><span class=\"muted\">All " + sub.topics.length + " topics loaded</span></div></section>";
+  h += "<section><h2 class=\"sh\">Side shoots</h2><div class=\"sets\"><a class=\"set\" href=\"floor/\" style=\"text-decoration:none;color:inherit\"><span class=\"sn\">BofA Interview Floor</span><span class=\"sb\">Flashcards for interview prep: technicals, fit, deals and memory hooks.</span><span class=\"sc\">42 cards</span></a></div></section>";
   if (sub.exam) h += "<p class=\"note\">Real exam: " + sub.exam.desc + ". Your booking gate: " + sub.exam.gate + "%+ on three timed mocks.</p>";
   if (!storageOK) h += "<p class=\"warnline\">This browser isn't saving progress (private window or blocked storage). Use Progress → Copy progress to keep a copy.</p>";
   h += "<footer class=\"foot\">v" + APP_VERSION + " · Self-study questions written from the CA ANZ readings; not official CA ANZ content. Where CA ANZ materials differ, they win.</footer></main>";
@@ -881,6 +882,6 @@ document.addEventListener("keydown", function (e) {
 });
 render();
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=4").catch(function () {}); }); }</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=5").catch(function () {}); }); }</script>
 </body>
 </html>
