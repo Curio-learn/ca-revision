@@ -1,5 +1,5 @@
 // BofA Interview Floor offline cache. Bump VERSION on every deploy.
-var VERSION = "floor-v1";
+var VERSION = "floor-v2";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "../icons/icon-192.png?v=2", "../icons/icon-512.png?v=2", "../icons/apple-touch-icon.png?v=2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("floor-") === 0 && k !== VERSION; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });

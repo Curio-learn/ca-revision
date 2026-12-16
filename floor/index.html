@@ -16,7 +16,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .brand{font-weight:750;letter-spacing:-.01em}
 .brand small{display:block;font-weight:500;color:var(--mut);font-size:.8rem}
 a.back,button.link{color:var(--acc);text-decoration:none;font-weight:600;background:none;border:0;font-size:.95rem;padding:6px 0;cursor:pointer}
@@ -41,19 +41,24 @@ h1{font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;margin:6px 0 4px}
 .btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
 .btn:disabled{opacity:.4}
 .row{display:grid;gap:10px;margin-top:22px}
-.bar{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.bar{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:10px}
 .bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
 .meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-bottom:10px}
 .card{flex:1;min-height:52vh;background:var(--card);border-radius:var(--r);border:1.5px solid var(--line);padding:22px 22px 26px;display:flex;flex-direction:column;cursor:pointer;user-select:none;position:relative}
 .card.back{cursor:default}
 .tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}
 .q{font-size:1.55rem;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:14px 0 0}
-.card.back .q{font-size:1.05rem;color:var(--mut);font-weight:600;margin-top:8px}
-ul.a{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-ul.a li{font-size:1.2rem;line-height:1.35;padding-left:18px;position:relative}
-ul.a li:before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-ul.a li.chk{color:var(--mid);font-size:1rem}
-ul.a li.chk:before{background:var(--mid)}
+.card.back{padding:16px 18px 18px;min-height:0}
+.card.back .q{font-size:.95rem;color:var(--mut);font-weight:600;margin-top:8px}
+ul.a{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+ul.a li{font-size:1.02rem;line-height:1.35;padding-left:16px;position:relative}
+ul.a li b{font-weight:650}
+.ol,.say{border-radius:12px;padding:8px 11px;font-size:1.02rem;line-height:1.35}
+.ol{background:var(--acc-soft);font-weight:600;margin-top:10px}
+.say{background:var(--bg);border:1px dashed var(--line);margin-top:10px;font-style:italic}
+.ol span,.say span{display:block;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.card.back p.chk{color:var(--mid);font-size:.85rem;margin:10px 0 0}
+ul.a li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .hint{margin-top:auto;padding-top:18px;text-align:center;color:var(--mut);font-size:.9rem}
 .timer{margin:auto auto 0;padding-top:20px;text-align:center}
 .timer svg{width:96px;height:96px;transform:rotate(-90deg)}
@@ -61,8 +66,8 @@ ul.a li.chk:before{background:var(--mid)}
 .timer .tr{stroke:var(--line)}.timer .tp{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .timer .tn{font-size:1.6rem;font-weight:750;margin-top:-66px;height:66px}
 .timer .tl{color:var(--mut);font-size:.85rem;margin-top:4px}
-.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.rate button{padding:16px 6px;border-radius:14px;border:0;font-size:1rem;font-weight:700;cursor:pointer}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rate button{padding:12px 6px;border-radius:14px;border:0;font-size:1rem;font-weight:700;cursor:pointer}
 .rate small{display:block;font-weight:500;font-size:.72rem;opacity:.8;margin-top:2px}
 .r1{background:var(--bad-soft);color:var(--bad)}.r2{background:var(--mid-soft);color:var(--mid)}.r3{background:var(--ok-soft);color:var(--ok)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -80,51 +85,51 @@ kbd{font:inherit;font-size:.75rem;border:1px solid var(--line);border-radius:5px
 <body>
 <div id="app"></div>
 <script>
-/* Cards: [id, deck, question, [answer lines], optional "check" line] */
+/* Cards: [id, deck, question, in-one-line, [bullets: "text" or ["Label","text"]], say-it-like-this, optional check line] */
 var DECKS = { T: "Technicals", F: "Fit & Motivation", D: "Deal & Market", H: "Memory Hooks" };
 var CARDS = [
-[1,"T","How do the three statements link?",["Net income → top of the cash flow statement","Net income → retained earnings (equity)","Change in cash → cash on the balance sheet","Capex and depreciation move PP&E"]],
-[2,"T","Depreciation +$10, 30% tax. Income statement?",["EBIT −10","Tax −3","Net income −7"]],
-[3,"T","Depreciation +$10. Cash flow statement?",["Net income −7","Add back depreciation +10","Cash +3"]],
-[4,"T","Depreciation +$10. Balance sheet?",["Assets: cash +3, PP&E −10 → −7","Equity: retained earnings −7","Balances"]],
-[5,"T","Why does depreciation increase cash?",["It's non-cash","Only cash effect = the tax saving ($3)"]],
-[6,"T","Enterprise value vs equity value?",["Equity value = to shareholders (share price × diluted shares)","EV = the core business, to all capital providers"]],
-[7,"T","Bridge from equity value to EV?",["+ debt","+ preferred equity","+ minority interest","− cash"]],
-[8,"T","Why add debt and subtract cash?",["Buyer assumes the debt","The cash can pay it down","EV is capital-structure neutral"]],
-[9,"T","Which multiples pair with EV vs equity value?",["EV: EBITDA, EBIT, revenue (pre-interest)","Equity value: net income / P/E (post-interest)"]],
-[10,"T","Three main valuation methods?",["DCF (intrinsic)","Trading comps (relative)","Precedent transactions (relative)"]],
-[11,"T","Which method usually gives the highest value, and why?",["Precedent transactions","They include a control premium"]],
-[12,"T","Where does book value fit?",["Price-to-book for banks and insurers (FIG)","Not a main method"]],
-[13,"T","What is WACC?",["Blended required return of debt and equity","Weighted by capital structure","The DCF discount rate"]],
-[14,"T","WACC formula?",["(E/V × Re) + (D/V × Rd × (1 − t))"]],
-[15,"T","Cost of equity?",["CAPM","Risk-free rate + beta × equity risk premium"]],
-[16,"T","Why is debt cheaper than equity?",["Lower risk: ranks ahead, often secured, contractual payments","Interest is tax deductible"]],
-[17,"T","Why not fund everything with debt?",["Distress risk rises","Raises the cost of both debt and equity","So WACC eventually rises"]],
-[18,"T","Unlevered free cash flow?",["EBIT × (1 − t)","+ D&A","− capex","− increase in net working capital"]],
-[19,"T","Terminal value methods?",["Perpetuity growth: FCF × (1 + g) / (WACC − g)","Exit multiple: final-year EBITDA × multiple"]],
-[20,"T","My restructuring edge?",["In distress, value flows down the capital structure","Secured → unsecured → equity (often wiped out)","Australian tools: voluntary administration, DOCA, schemes"]],
-[21,"F","Pitch structure?",["Ord Minnett: team leader in 8 months, 12 people, $62.6B FUA, Baillieu + Morgan Stanley migrations","Saw the deal side","MAF alongside work, WAM 87.6, finished early","Why IB → why BofA"]],
-[22,"F","Why IB, the three beats?",["1) Saw two acquisitions from the ops side, wanted the deal itself","2) The MAF proves the pivot","3) Meritocracy, measured on performance","Evidence: promoted in 8 months"]],
-[23,"F","Why not consulting or restructuring?",["Consulting advises, rarely executes","Restructuring covers only distress","IB: full lifecycle + the transaction"]],
-[24,"F","Why BofA, three reasons?",["1) Top Australian FIG M&A adviser (Bain–Perpetual, Zurich–ClearView); fits my wealth background","2) Global US platform, cross-border work","3) Leaner Sydney team → responsibility early"],"Check before saying it: both deals were announced in 2026 (Zurich–ClearView Feb, Bain–Perpetual Mar), so they can't support a '#1 in 2025' claim. Confirm the league-table source and BofA's role on each."],
-[25,"F","Which team do I want?",["FIG (wealth/stockbroking background)","Second choice: M&A"]],
-[26,"F","“Any other processes?”",["Don't volunteer it","If asked: “I've accepted a restructuring advisory role starting in January, but IB is my target and BofA is my first choice.”","Never lie"]],
-[27,"F","STAR split?",["Situation + Task 20%","Action 60%: say “I”","Result 20%: a number + the lesson"]],
-[28,"F","My four stories?",["Leadership: team of 12","Pressure: Baillieu / Morgan Stanley migration","Change: online application rollout","Mistake: caught, fixed, process changed"]],
-[29,"F","If I don't know a technical?",["“I haven't worked through that, but here's how I'd approach it.”","Reason aloud","Never bluff"]],
-[30,"D","Bain–Perpetual: headline terms?",["Announced March 2026","A$500m upfront (cash- and debt-free)","+ earn-out up to A$50m","Up to about A$550m"]],
-[31,"D","Bain–Perpetual: the business?",["About A$22bn funds under advice","Revenue about A$236m","Pre-tax profit about A$51.5m (down 5%)"]],
-[32,"D","Bain–Perpetual: implied multiples?",["About 2.1x revenue","About 9.7x pre-tax profit","(on the A$500m upfront)"]],
-[33,"D","Perpetual's rationale?",["Pay down debt","Focus on Asset Management + Corporate Trust","Carve-out after the KKR deal (A$2.18bn) collapsed"]],
-[34,"D","Bain's rationale?",["Advice is fragmented","Buy-and-build consolidation platform"]],
-[35,"D","Key risk, and why the earn-out?",["Adviser retention: value walks out with the advisers","Earn-out shares that risk with the seller"]],
-[36,"D","Australian M&A in 2025?",["Volume and count up about 9%","Highest since 2021","Inbound up about 47%"]],
-[37,"D","Qube deal?",["Macquarie Asset Management consortium","A$5.20/share cash, 28% premium","About A$11.7bn EV, by scheme","Biggest since AirTrunk (A$24bn, 2024)"],"Check before saying it: the 'biggest since AirTrunk' ranking wasn't verified."],
-[38,"H","Hook: three statements?",["Three arrows:","NI → top of cash flow","NI → retained earnings","Δ cash → balance sheet cash"]],
-[39,"H","Hook: depreciation +$10?",["“Down 7, up 3, balance on 7.”"]],
-[40,"H","Hook: EV vs equity?",["The house","Deposit = equity value","Full price = EV (deposit + mortgage − cash left in the house)"]],
-[41,"H","Hook: valuation methods?",["“One intrinsic, two relative.”","Precedents highest (control premium)"]],
-[42,"H","Questions to ask them?",["When does the 2027 class start?","How is team placement decided?","What separates analysts promoted early?"]]
+[1,"T","How do the three statements link?","Net income and cash are the threads that tie the three statements together.",[["Income statement → cash flow statement","Net income → top of the cash flow statement"],["Income statement → balance sheet","Net income → retained earnings (equity)"],["Cash flow statement → balance sheet","Change in cash → cash on the balance sheet"],["Investing","Capex and depreciation move PP&E"]],"Net income starts the cash flow statement and flows into retained earnings. The change in cash becomes the balance sheet cash, and capex and depreciation move PP&E."],
+[2,"T","Depreciation +$10, 30% tax. Income statement?","Higher depreciation cuts profit, but tax softens the hit.",[["Operating profit","EBIT −10"],["Tax at 30%","Tax −3"],["Bottom line","Net income −7"]],"EBIT falls by 10, tax falls by 3 at a 30% rate, so net income is down 7."],
+[3,"T","Depreciation +$10. Cash flow statement?","Cash goes up, because the only real cash effect is lower tax.",[["Start","Net income −7"],["Non-cash add-back","Add back depreciation +10"],["Result","Cash +3"]],"Net income is down 7, I add back the 10 of depreciation because it's non-cash, so cash is up 3."],
+[4,"T","Depreciation +$10. Balance sheet?","Assets and equity both fall by 7, so it still balances.",["Assets: cash +3, PP&E −10 → −7","Equity: retained earnings −7",["Check","Balances"]],"Cash is up 3 and PP&E down 10, so assets are down 7. Retained earnings are down 7 through net income, so it balances."],
+[5,"T","Why does depreciation increase cash?","Depreciation isn't a cash payment, but it lowers the tax bill.",[["Nature","It's non-cash"],["Cash effect","Only cash effect = the tax saving ($3)"]],"Depreciation itself doesn't use any cash. It reduces taxable income, so the only cash effect is the $3 tax saving."],
+[6,"T","Enterprise value vs equity value?","Equity value is what shareholders own; EV is the value of the whole operating business.",["Equity value = to shareholders (share price × diluted shares)","EV = the core business, to all capital providers"],"Equity value is what belongs to shareholders: share price times diluted shares. Enterprise value is the core business, valued for all capital providers."],
+[7,"T","Bridge from equity value to EV?","Add the other claims on the business and take off the cash.",[["Lenders","+ debt"],["Preferred holders","+ preferred equity"],["Minority holders","+ minority interest"],["Non-operating asset","− cash"]],"Start with equity value, add debt, preferred equity and minority interest, then subtract cash."],
+[8,"T","Why add debt and subtract cash?","EV values the business regardless of how it's financed.",[["Debt","Buyer assumes the debt"],["Cash","The cash can pay it down"],["Why it matters","EV is capital-structure neutral"]],"A buyer takes on the debt, but the cash can be used to pay it down. That makes EV neutral to the capital structure."],
+[9,"T","Which multiples pair with EV vs equity value?","Pre-interest metrics go with EV; post-interest metrics go with equity value.",["EV: EBITDA, EBIT, revenue (pre-interest)","Equity value: net income / P/E (post-interest)"],"EV pairs with pre-interest metrics like EBITDA, EBIT and revenue. Equity value pairs with post-interest metrics like net income, so P/E."],
+[10,"T","Three main valuation methods?","One method values the business on its own cash flows; two compare it with others.",["DCF (intrinsic)","Trading comps (relative)","Precedent transactions (relative)"],"The three main methods are a DCF, which is intrinsic, and trading comps and precedent transactions, which are both relative."],
+[11,"T","Which method usually gives the highest value, and why?","Precedents usually come out highest because buyers paid for control.",[["Method","Precedent transactions"],["Reason","They include a control premium"]],"Precedent transactions usually give the highest value, because those prices include a control premium."],
+[12,"T","Where does book value fit?","Book value matters mainly for financial institutions, not as a core method.",[["Where used","Price-to-book for banks and insurers (FIG)"],["Status","Not a main method"]],"Price-to-book is used for banks and insurers in FIG, but it isn't one of the main valuation methods."],
+[13,"T","What is WACC?","The average return all investors require, used to discount the cash flows.",[["What","Blended required return of debt and equity"],["Weights","Weighted by capital structure"],["Use","The DCF discount rate"]],"WACC is the blended required return of debt and equity, weighted by the capital structure. It's the discount rate in a DCF."],
+[14,"T","WACC formula?","Weight each cost of capital by its share of the total, with debt taken after tax.",[["Formula","(E/V × Re) + (D/V × Rd × (1 − t))"]],"It's equity over value times the cost of equity, plus debt over value times the cost of debt times one minus the tax rate."],
+[15,"T","Cost of equity?","A risk-free return plus a premium scaled by the stock's risk.",[["Model","CAPM"],["Formula","Risk-free rate + beta × equity risk premium"]],"I'd use CAPM: the risk-free rate plus beta times the equity risk premium."],
+[16,"T","Why is debt cheaper than equity?","Debt is less risky for investors and gets a tax deduction.",[["Risk","Lower risk: ranks ahead, often secured, contractual payments"],["Tax","Interest is tax deductible"]],"Debt is lower risk because it ranks ahead, is often secured and has contractual payments. On top of that, interest is tax deductible."],
+[17,"T","Why not fund everything with debt?","Too much debt raises distress risk, which eventually pushes WACC up.",[["Cause","Distress risk rises"],["Effect","Raises the cost of both debt and equity"],["Result","So WACC eventually rises"]],"Beyond a point, more debt raises distress risk, which pushes up the cost of both debt and equity, so WACC starts to rise."],
+[18,"T","Unlevered free cash flow?","The cash the business generates before paying lenders or shareholders.",[["After-tax operating profit","EBIT × (1 − t)"],["Non-cash","+ D&A"],["Investment","− capex"],["Working capital","− increase in net working capital"]],"It's EBIT times one minus tax, plus D&A, minus capex, minus the increase in net working capital."],
+[19,"T","Terminal value methods?","Either grow the final cash flow forever or apply an exit multiple.",["Perpetuity growth: FCF × (1 + g) / (WACC − g)","Exit multiple: final-year EBITDA × multiple"],"Perpetuity growth takes final-year FCF times one plus g, divided by WACC minus g. The exit multiple method applies a multiple to final-year EBITDA."],
+[20,"T","My restructuring edge?","I understand how value is split when a company is in distress.",[["Principle","In distress, value flows down the capital structure"],["Order","Secured → unsecured → equity (often wiped out)"],"Australian tools: voluntary administration, DOCA, schemes"],"In distress, value flows down the capital structure: secured first, then unsecured, and equity is often wiped out. In Australia the tools are voluntary administration, DOCAs and schemes."],
+[21,"F","Pitch structure?","Operations, then the deal side, then the qualification, then why IB and BofA.",["Ord Minnett: team leader in 8 months, 12 people, $62.6B FUA, Baillieu + Morgan Stanley migrations",["Turn","Saw the deal side"],["Proof","MAF alongside work, WAM 87.6, finished early"],["Close","Why IB → why BofA"]],"At Ord Minnett I became team leader of 12 within eight months and ran the Baillieu and Morgan Stanley migrations, which showed me the deal side. I did the MAF alongside work, finished early with a WAM of 87.6, and that's why IB, and why BofA."],
+[22,"F","Why IB, the three beats?","I want to work on the deal itself, I've proven the pivot, and I want to be measured on performance.",["1) Saw two acquisitions from the ops side, wanted the deal itself","2) The MAF proves the pivot","3) Meritocracy, measured on performance","Evidence: promoted in 8 months"],"I saw two acquisitions from the operations side and wanted to work on the deal itself, and the MAF proves the pivot. I want to be measured on performance, and being promoted in eight months shows I do well in that setting."],
+[23,"F","Why not consulting or restructuring?","IB is the only one that covers the whole transaction, start to finish.",[["Consulting","Consulting advises, rarely executes"],["Restructuring","Restructuring covers only distress"],["IB","IB: full lifecycle + the transaction"]],"Consulting advises but rarely executes, and restructuring only covers distress. IB covers the full lifecycle and the transaction itself."],
+[24,"F","Why BofA, three reasons?","BofA's FIG strength fits my background, and the platform and team size suit me.",["1) Top Australian FIG M&A adviser (Bain–Perpetual, Zurich–ClearView); fits my wealth background","2) Global US platform, cross-border work","3) Leaner Sydney team → responsibility early"],"BofA's strength in Australian FIG M&A fits my wealth background. The global US platform brings cross-border work, and a leaner Sydney team means responsibility early.","Check: both deals are 2026 (Feb, Mar), so they can't back a '#1 in 2025' claim. Confirm the source and BofA's role."],
+[25,"F","Which team do I want?","FIG first, because it matches my background; M&A second.",[["First choice","FIG (wealth/stockbroking background)"],"Second choice: M&A"],"FIG, because of my wealth and stockbroking background. My second choice would be M&A."],
+[26,"F","“Any other processes?”","Don't raise it; if asked, be honest and confirm BofA is my first choice.",[["Default","Don't volunteer it"],"If asked: “I've accepted a restructuring advisory role starting in January, but IB is my target and BofA is my first choice.”",["Rule","Never lie"]],"I've accepted a restructuring advisory role starting in January, but IB is my target and BofA is my first choice."],
+[27,"F","STAR split?","Spend most of the answer on what I personally did.",["Situation + Task 20%","Action 60%: say “I”","Result 20%: a number + the lesson"],"(To myself) Keep the set-up short, spend most of the time on what I did, and finish with a number and the lesson."],
+[28,"F","My four stories?","Four stories cover leadership, pressure, change and a mistake.",["Leadership: team of 12","Pressure: Baillieu / Morgan Stanley migration","Change: online application rollout","Mistake: caught, fixed, process changed"],"I can talk about leading a team of 12, delivering the Baillieu and Morgan Stanley migrations under pressure, rolling out the online application system, and a mistake I caught, fixed and turned into a process change."],
+[29,"F","If I don't know a technical?","Be honest, then show how I'd reason through it.",[["Script","“I haven't worked through that, but here's how I'd approach it.”"],["Then","Reason aloud"],["Rule","Never bluff"]],"I haven't worked through that, but here's how I'd approach it."],
+[30,"D","Bain–Perpetual: headline terms?","Bain pays A$500m upfront plus an earn-out of up to A$50m.",[["Date","Announced March 2026"],["Upfront","A$500m upfront (cash- and debt-free)"],["Contingent","+ earn-out up to A$50m"],["Total","Up to about A$550m"]],"Announced in March 2026, Bain pays A$500 million upfront, cash- and debt-free, plus an earn-out of up to A$50 million, so up to about A$550 million."],
+[31,"D","Bain–Perpetual: the business?","A large advice business whose profit fell 5%.",[["Scale","About A$22bn funds under advice"],["Revenue","Revenue about A$236m"],["Profit","Pre-tax profit about A$51.5m (down 5%)"]],"It has about A$22 billion in funds under advice, revenue of about A$236 million and pre-tax profit of about A$51.5 million, down 5%."],
+[32,"D","Bain–Perpetual: implied multiples?","Bain paid about two times revenue and under ten times pre-tax profit.",[["Revenue multiple","About 2.1x revenue"],["Profit multiple","About 9.7x pre-tax profit"],["Basis","(on the A$500m upfront)"]],"On the A$500 million upfront, that's about 2.1 times revenue and about 9.7 times pre-tax profit."],
+[33,"D","Perpetual's rationale?","Perpetual is selling to cut debt and narrow its focus after the KKR deal collapsed.",[["Use of proceeds","Pay down debt"],["Strategy","Focus on Asset Management + Corporate Trust"],["Context","Carve-out after the KKR deal (A$2.18bn) collapsed"]],"Perpetual is paying down debt and focusing on Asset Management and Corporate Trust. It's a carve-out after the A$2.18 billion KKR deal collapsed."],
+[34,"D","Bain's rationale?","Bain wants a platform to consolidate a fragmented advice market.",[["Market","Advice is fragmented"],["Play","Buy-and-build consolidation platform"]],"Advice is fragmented, so Bain is buying a buy-and-build platform to consolidate it."],
+[35,"D","Key risk, and why the earn-out?","The value sits with the advisers, so the earn-out shares the risk of losing them.",["Adviser retention: value walks out with the advisers",["Structure","Earn-out shares that risk with the seller"]],"The key risk is adviser retention, because the value walks out with the advisers. The earn-out shares that risk with the seller."],
+[36,"D","Australian M&A in 2025?","2025 was the strongest year since 2021, with a big jump in inbound deals.",[["Growth","Volume and count up about 9%"],["Context","Highest since 2021"],["Foreign buyers","Inbound up about 47%"]],"Australian M&A volume and deal count were up about 9% in 2025, the highest since 2021, and inbound was up about 47%."],
+[37,"D","Qube deal?","A Macquarie Asset Management consortium is buying Qube at a 28% premium.",[["Buyer","Macquarie Asset Management consortium"],["Price","A$5.20/share cash, 28% premium"],["Size","About A$11.7bn EV, by scheme"],["Context","Biggest since AirTrunk (A$24bn, 2024)"]],"A Macquarie Asset Management consortium is acquiring Qube by scheme at A$5.20 a share in cash, a 28% premium, for an EV of about A$11.7 billion.","Check before saying it: the 'biggest since AirTrunk' ranking wasn't verified."],
+[38,"H","Hook: three statements?","Picture three arrows connecting the statements.",["Three arrows:",["Arrow 1","NI → top of cash flow"],["Arrow 2","NI → retained earnings"],["Arrow 3","Δ cash → balance sheet cash"]],"Net income goes to the top of the cash flow and into retained earnings, and the change in cash goes to balance sheet cash."],
+[39,"H","Hook: depreciation +$10?","Net income down 7, cash up 3, balance sheet balances on 7.",[["Hook","“Down 7, up 3, balance on 7.”"]],"Net income is down 7, cash is up 3, and the balance sheet balances on 7."],
+[40,"H","Hook: EV vs equity?","Think of a house: your deposit versus the full price.",[["Image","The house"],"Deposit = equity value","Full price = EV (deposit + mortgage − cash left in the house)"],"Equity value is like the deposit on a house, and EV is the full price: deposit plus mortgage, less any cash left in the house."],
+[41,"H","Hook: valuation methods?","DCF is intrinsic, comps and precedents are relative, and precedents come out highest.",[["Hook","“One intrinsic, two relative.”"],["Ranking","Precedents highest (control premium)"]],"One intrinsic method and two relative ones, with precedents usually highest because of the control premium."],
+[42,"H","Questions to ask them?","Ask about timing, placement and what drives early promotion.",[["Timing","When does the 2027 class start?"],["Placement","How is team placement decided?"],["Progression","What separates analysts promoted early?"]],"When does the 2027 class start, and how is team placement decided? And what separates the analysts who get promoted early?"]
 ];
 var BY = {}; CARDS.forEach(function (c) { BY[c[0]] = c; });
 var KEY = "bofa-floor-v1", AGAIN_GAP = 2, HARD_GAP = 7, ALOUD = 45;
@@ -212,7 +217,7 @@ function cardView() {
     } else h += "<div class=\"hint\">Tap to flip <kbd>space</kbd></div>";
     h += "</div>";
   } else {
-    h += "<div class=\"card back\"><div class=\"tag\">" + DECKS[c[1]] + "</div><p class=\"q\">" + esc(c[2]) + "</p><ul class=\"a\">" + c[3].map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + (c[4] ? "<li class=\"chk\">" + esc(c[4]) + "</li>" : "") + "</ul></div>";
+    h += "<div class=\"card back\"><div class=\"tag\">" + DECKS[c[1]] + "</div><p class=\"q\">" + esc(c[2]) + "</p><div class=\"ol\"><span>In one line</span>" + esc(c[3]) + "</div><ul class=\"a\">" + c[4].map(function (l) { return "<li>" + (typeof l === "string" ? esc(l) : "<b>" + esc(l[0]) + ":</b> " + esc(l[1])) + "</li>"; }).join("") + "</ul><div class=\"say\"><span>Say it like this</span>" + esc(c[5]) + "</div>" + (c[6] ? "<p class=\"chk\">" + esc(c[6]) + "</p>" : "") + "</div>";
     h += "<div class=\"rate\"><button class=\"r1\" data-act=\"rate\" data-v=\"1\">Again<small>within 3</small></button><button class=\"r2\" data-act=\"rate\" data-v=\"2\">Hard<small>within 8</small></button><button class=\"r3\" data-act=\"rate\" data-v=\"3\">Got it<small>done</small></button></div>";
   }
   return h;
@@ -257,7 +262,7 @@ function confirmReset() { // two taps instead of a blocking dialog
   resetArmed = Date.now(); var b = document.querySelector("[data-act=reset]"); if (b) b.textContent = "Tap again to wipe all progress"; return false;
 }
 load(); paint();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=1").catch(function () {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=2").catch(function () {});
 </script>
 </body>
 </html>
